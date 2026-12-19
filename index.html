@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First Page | Simple websites for school leavers starting a business</title>
+<meta name="description" content="We build simple, fast websites for school leavers starting out in tutoring, selling things and local services. You own the site, the domain and the code.">
+<meta name="theme-color" content="#f4f7fb">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232145e6'/%3E%3Cpath d='M20 46V18h20a8 8 0 0 1 0 16H28' fill='none' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+<style>
+/* Fonts are bundled in assets/fonts so the page loads nothing from other sites. */
+@font-face{font-family:"Fraunces";font-weight:400;font-style:normal;font-display:swap;src:url("assets/fonts/fraunces-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Fraunces";font-weight:600;font-style:normal;font-display:swap;src:url("assets/fonts/fraunces-latin-600-normal.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-weight:400;font-style:normal;font-display:swap;src:url("assets/fonts/inter-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-weight:500;font-style:normal;font-display:swap;src:url("assets/fonts/inter-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-weight:600;font-style:normal;font-display:swap;src:url("assets/fonts/inter-latin-600-normal.woff2") format("woff2")}
+@font-face{font-family:"Caveat";font-weight:600;font-style:normal;font-display:swap;src:url("assets/fonts/caveat-latin-600-normal.woff2") format("woff2")}
+
+:root{
+  --paper:#f4f7fb;
+  --grid:#dce5f0;
+  --line:#c3d0e2;
+  --ink:#0e1a33;
+  --muted:#4a5873;
+  --biro:#2145e6;
+  --biro-dark:#1634b4;
+  --red:#d6293e;
+  --white:#ffffff;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --hand:"Caveat","Bradley Hand","Segoe Script",cursive;
+  --wrap:1080px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:1.0625rem;line-height:1.6}
+img,svg{max-width:100%;display:block}
+a{color:var(--biro)}
+a:hover{color:var(--biro-dark)}
+:focus-visible{outline:3px solid var(--biro);outline-offset:3px;border-radius:3px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 1.5rem}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.12;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(1.9rem,4vw,2.7rem)}
+h3{font-size:1.4rem}
+p{margin:0 0 1rem}
+.lede{font-size:1.15rem;color:var(--muted);max-width:56ch}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:.6rem 1rem;z-index:20}
+.skip:focus{left:1rem;top:1rem}
+
+/* Placeholders to fill in before launch. Find them with: grep -n TODO index.html */
+.todo{background:#ffe45c;color:#111;padding:0 .25em;border-radius:3px;font-style:normal}
+
+/* Buttons */
+.btn{display:inline-block;font:600 1rem/1 var(--sans);padding:.95rem 1.4rem;border-radius:999px;border:2px solid var(--biro);background:var(--biro);color:#fff;text-decoration:none;cursor:pointer;transition:background .15s,color .15s}
+.btn:hover{background:var(--biro-dark);border-color:var(--biro-dark);color:#fff}
+.btn.ghost{background:transparent;color:var(--biro)}
+.btn.ghost:hover{background:var(--biro);color:#fff}
+
+/* Header */
+header.site{position:sticky;top:0;z-index:10;background:rgba(244,247,251,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0}
+.brand{font:600 1.35rem/1 var(--serif);color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:.55rem}
+.brand svg{width:28px;height:28px}
+nav ul{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:1.5rem}
+nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.97rem}
+nav a:hover{color:var(--biro)}
+nav a.btn{color:#fff;padding:.65rem 1.1rem;font-size:.95rem}
+@media (max-width:760px){nav li.hide-s{display:none}}
+
+/* Hero: the page starts as a squared exercise book */
+.hero{position:relative;padding:4.5rem 0 5rem;overflow:hidden;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:32px 32px;background-position:-1px -1px}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:140px;background:linear-gradient(transparent,var(--paper));pointer-events:none}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr 1fr;gap:3.5rem;align-items:center}
+.hero h1{font-size:clamp(2.5rem,5.6vw,4.4rem);margin-bottom:1.3rem}
+.hero .lede{margin-bottom:1.8rem}
+.hero .actions{display:flex;flex-wrap:wrap;gap:.8rem}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:2.5rem}.hero{padding-top:3rem}}
+
+/* Live preview */
+.pick{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.9rem;align-items:center}
+.pick .note{font:600 1.45rem/1 var(--hand);color:var(--red);display:flex;align-items:center;gap:.4rem;margin-right:.4rem;transform:rotate(-2deg)}
+.pick .note svg{width:42px;height:24px}
+.chip{font:500 .95rem/1 var(--sans);padding:.6rem .95rem;border-radius:999px;border:1.5px solid var(--ink);background:var(--white);color:var(--ink);cursor:pointer}
+.chip:hover{background:#eaf0fb}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff}
+.browser{background:var(--white);border:1.5px solid var(--ink);border-radius:12px;box-shadow:6px 6px 0 var(--ink);overflow:hidden}
+.browser .top{display:flex;align-items:center;gap:.4rem;padding:.6rem .8rem;border-bottom:1.5px solid var(--ink);background:#eef3fa}
+.browser .dot{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--ink);background:var(--white)}
+.browser .url{margin-left:.6rem;flex:1;font-size:.78rem;color:var(--muted);background:var(--white);border:1px solid var(--line);border-radius:999px;padding:.25rem .8rem}
+.site-mock{--a:#2145e6;padding:1.4rem 1.4rem 1.6rem;min-height:330px;transition:--a .2s}
+.mock-nav{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;margin-bottom:1.8rem}
+.mock-nav strong{font:600 1rem/1 var(--serif)}
+.mock-nav span{color:var(--muted)}
+.mock-h{font:600 clamp(1.5rem,3vw,2rem)/1.1 var(--serif);margin-bottom:.5rem}
+.mock-p{color:var(--muted);font-size:.95rem;margin-bottom:1rem}
+.mock-btn{display:inline-block;background:var(--a);color:#fff;font:600 .85rem/1 var(--sans);padding:.65rem 1rem;border-radius:6px;margin-bottom:1.5rem}
+.mock-items{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
+.mock-items div{border:1.5px solid var(--a);border-radius:8px;padding:.7rem .6rem;font-size:.8rem;line-height:1.3;color:var(--ink)}
+.mock-items div::before{content:"";display:block;width:22px;height:4px;background:var(--a);border-radius:2px;margin-bottom:.5rem}
+.caption{font-size:.85rem;color:var(--muted);margin-top:1rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* Sections */
+section{padding:5rem 0}
+section.tint{background:#e9eff8;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.head{max-width:44rem;margin-bottom:2.8rem}
+.head h2{margin-bottom:1rem}
+
+/* Who it's for: ruled lines, no cards */
+.split{display:grid;grid-template-columns:1fr 1.3fr;gap:3.5rem}
+@media (max-width:860px){.split{grid-template-columns:1fr;gap:1.8rem}}
+.split h2,.own h2{margin-bottom:1rem}
+.ruled{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink)}
+.ruled li{padding:1.4rem 0;border-bottom:1px solid var(--line)}
+.ruled h3{margin-bottom:.35rem}
+.ruled p{margin:0;color:var(--muted)}
+
+/* Packages */
+.pkgs{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+@media (max-width:900px){.pkgs{grid-template-columns:1fr}}
+.pkg{background:var(--white);border:1.5px solid var(--ink);border-radius:6px;padding:1.8rem 1.6rem;display:flex;flex-direction:column}
+.pkg h3{margin-bottom:.3rem}
+.pkg .for{color:var(--muted);font-size:.97rem;margin-bottom:1.2rem}
+.pkg ul{list-style:none;margin:0 0 1.6rem;padding:0;flex:1}
+.pkg li{position:relative;padding:.5rem 0 .5rem 1.6rem;border-top:1px solid var(--line);font-size:.97rem}
+.pkg li::before{content:"";position:absolute;left:.1rem;top:.95rem;width:.55rem;height:.3rem;border-left:2.5px solid var(--biro);border-bottom:2.5px solid var(--biro);transform:rotate(-45deg)}
+.pkg .btn{text-align:center}
+.fine{font-size:.95rem;color:var(--muted);margin-top:1.6rem;max-width:60ch}
+
+/* How it works: a real sequence, so numbered */
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;border-top:1.5px solid var(--ink)}
+.steps li{counter-increment:s;display:grid;grid-template-columns:3.2rem 1fr;gap:1rem;padding:1.4rem 0;border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(s);font:600 1.9rem/1 var(--serif);color:var(--biro)}
+.steps h3{margin-bottom:.3rem}
+.steps p{margin:0;color:var(--muted)}
+
+/* You own it */
+.own{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:start}
+@media (max-width:860px){.own{grid-template-columns:1fr;gap:1.8rem}}
+.own dl{margin:0;border-top:1.5px solid var(--ink)}
+.own dt{font-weight:600;padding-top:1rem}
+.own dd{margin:0;padding:.2rem 0 1rem;border-bottom:1px solid var(--line);color:var(--muted)}
+
+/* Work placeholders */
+.work{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem}
+@media (max-width:700px){.work{grid-template-columns:1fr}}
+.slot{border:2px dashed var(--line);border-radius:6px;min-height:220px;display:flex;align-items:center;justify-content:center;text-align:center;padding:1.5rem;color:var(--muted)}
+
+/* FAQ */
+details{border-top:1px solid var(--line);padding:1.1rem 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{font:600 1.15rem/1.35 var(--serif);cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:500 1.6rem/1 var(--sans);color:var(--biro)}
+details[open] summary::after{content:"\2212"}
+details p{margin:.8rem 0 0;color:var(--muted);max-width:62ch}
+
+/* Enquiry */
+form{background:var(--white);border:1.5px solid var(--ink);border-radius:6px;padding:1.8rem 1.6rem;display:grid;gap:1.1rem}
+label{font-weight:600;font-size:.95rem;display:block;margin-bottom:.35rem}
+input,select,textarea{width:100%;font:inherit;font-size:1rem;padding:.75rem .85rem;border:1.5px solid var(--ink);border-radius:6px;background:var(--paper);color:var(--ink)}
+textarea{min-height:130px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+@media (max-width:600px){.row{grid-template-columns:1fr}}
+.hand{font:600 1.7rem/1.1 var(--hand);color:var(--red);transform:rotate(-1.5deg);display:inline-block;margin-bottom:1rem}
+.contact-note{font-size:.93rem;color:var(--muted);margin:0}
+
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;font-size:.93rem;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem 2rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="First Page home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#2145e6"/><path d="M20 46V18h20a8 8 0 0 1 0 16H28" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      First Page
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li class="hide-s"><a href="#who">Who it's for</a></li>
+        <li class="hide-s"><a href="#packages">Packages</a></li>
+        <li class="hide-s"><a href="#how">How it works</a></li>
+        <li class="hide-s"><a href="#faq">Questions</a></li>
+        <li><a class="btn" href="#enquire">Ask for a quote</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div id="top"></div>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>A proper website for your first business.</h1>
+      <p class="lede">You've just finished school and you have an idea: tutoring, a small shop, a local service. We build the simple, fast website that makes it look real, then hand it over so it belongs to you.</p>
+      <div class="actions">
+        <a class="btn" href="#enquire">Ask for a quote</a>
+        <a class="btn ghost" href="#packages">See the packages</a>
+      </div>
+    </div>
+
+    <div>
+      <div class="pick" role="group" aria-label="Choose an example business">
+        <span class="note" aria-hidden="true">try one
+          <svg viewBox="0 0 42 24" fill="none" stroke="#d6293e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4c12-4 24 0 32 14"/><path d="M26 17l8 2 1-9"/></svg>
+        </span>
+        <button class="chip" type="button" data-site="tutoring" aria-pressed="true">Tutoring</button>
+        <button class="chip" type="button" data-site="selling" aria-pressed="false">Selling things</button>
+        <button class="chip" type="button" data-site="services" aria-pressed="false">Local services</button>
+      </div>
+      <div class="browser" aria-live="polite">
+        <div class="top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">yourbusiness.com.au</span></div>
+        <div class="site-mock" id="mock">
+          <div class="mock-nav"><strong id="m-name"></strong><span>About &nbsp; Services &nbsp; Contact</span></div>
+          <div class="mock-h" id="m-head"></div>
+          <p class="mock-p" id="m-line"></p>
+          <span class="mock-btn" id="m-btn"></span>
+          <div class="mock-items" id="m-items"></div>
+        </div>
+      </div>
+      <p class="caption">Example sites only. Yours gets your name, your photos and your words.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Who it's for -->
+<section id="who">
+  <div class="wrap split">
+    <div>
+      <h2>Built for the first year of a business.</h2>
+      <p class="lede">You don't need a huge site. You need something clear that a parent, a customer or a local group can read on their phone and act on.</p>
+    </div>
+    <ul class="ruled">
+      <li>
+        <h3>Tutoring and coaching</h3>
+        <p>Say what you teach, show your results, and let families send an enquiry without a chain of messages.</p>
+      </li>
+      <li>
+        <h3>Selling things</h3>
+        <p>Handmade goods, prints, baking, second-hand finds. Photos, prices and a way to pay, without the cost of a full online store.</p>
+      </li>
+      <li>
+        <h3>Local services</h3>
+        <p>Lawns, car washing, dog walking, photography. A page that tells people what you do, where you work and how to book.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- Packages -->
+<section id="packages" class="tint">
+  <div class="wrap">
+    <div class="head">
+      <h2>Three starting points.</h2>
+      <p class="lede">Every business is different, so every site is quoted. Pick the closest one and we'll adjust it to fit.</p>
+    </div>
+    <div class="pkgs">
+      <article class="pkg">
+        <h3>Starter</h3>
+        <p class="for">One page that says who you are and how to get in touch.</p>
+        <ul>
+          <li>One scrolling page with about, services and an enquiry form</li>
+          <li>Looks right on phones, tablets and laptops</li>
+          <li>Your own domain name connected</li>
+          <li>Free hosting set up in your name</li>
+        </ul>
+        <a class="btn ghost" href="#enquire" data-pkg="Starter">Ask for a quote</a>
+      </article>
+      <article class="pkg">
+        <h3>Business</h3>
+        <p class="for">For when you need to explain more or take bookings.</p>
+        <ul>
+          <li>Everything in Starter</li>
+          <li>Extra pages for services, pricing, questions and testimonials</li>
+          <li>Booking link or enquiry form that emails you</li>
+          <li>Page titles and descriptions set up so Google can read the site</li>
+        </ul>
+        <a class="btn ghost" href="#enquire" data-pkg="Business">Ask for a quote</a>
+      </article>
+      <article class="pkg">
+        <h3>Shop</h3>
+        <p class="for">For selling a small range of products.</p>
+        <ul>
+          <li>Everything in Starter</li>
+          <li>Product gallery with photos, descriptions and prices</li>
+          <li>Payment links from Stripe, Square or PayPal, so customers can pay without a full store</li>
+          <li>Order or pre-order enquiry form</li>
+        </ul>
+        <a class="btn ghost" href="#enquire" data-pkg="Shop">Ask for a quote</a>
+      </article>
+    </div>
+    <p class="fine">Need stock counts, shipping rules or hundreds of products? That's a bigger build than a Shop package. Tell us what you have in mind and we'll say so honestly.</p>
+  </div>
+</section>
+
+<!-- How it works -->
+<section id="how">
+  <div class="wrap split">
+    <div>
+      <h2>How it works.</h2>
+      <p class="lede">Four steps, and you see something real early.</p>
+    </div>
+    <ol class="steps">
+      <li>
+        <div>
+          <h3>Tell us the idea</h3>
+          <p>Fill in the short form below or send an email. Tell us what you do, who it's for and a few sites you like.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>See a first draft</h3>
+          <p>We send you a working version to click through on your own phone. Usual turnaround: <span class="todo">TODO: add your real turnaround, e.g. about a week</span>.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>Ask for changes</h3>
+          <p>Change the words, swap the photos, move things around. <span class="todo">TODO: say how many rounds of changes are included</span>.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>Launch and hand over</h3>
+          <p>The site goes live on your domain. We show you how to update text and photos yourself, or you can ask us to do it.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- You own it -->
+<section class="tint">
+  <div class="wrap own">
+    <div>
+      <h2>You own all of it.</h2>
+      <p class="lede">If you stop working with us, your site doesn't go anywhere. There's no monthly lock-in and nothing to rescue.</p>
+    </div>
+    <dl>
+      <dt>The domain name</dt>
+      <dd>Registered in your name, with you as the owner. You pay the registrar directly, and we'll show you current prices when we quote.</dd>
+      <dt>The site files</dt>
+      <dd>Kept in your own GitHub account, so any developer can pick them up later.</dd>
+      <dt>The hosting</dt>
+      <dd>Free, through GitHub Pages, so the main ongoing cost is the domain name.</dd>
+    </dl>
+  </div>
+</section>
+
+<!-- Work -->
+<section id="work">
+  <div class="wrap">
+    <div class="head">
+      <h2>Sites we've built.</h2>
+      <p class="lede"><span class="todo">TODO: add two or three real projects with a screenshot, the business name and one line on what the site does. Delete this section until you have at least one.</span></p>
+    </div>
+    <div class="work">
+      <div class="slot"><span class="todo">TODO: project one</span></div>
+      <div class="slot"><span class="todo">TODO: project two</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section class="tint" id="about">
+  <div class="wrap split">
+    <div>
+      <h2>Who's behind First Page.</h2>
+    </div>
+    <div>
+      <p><span class="todo">TODO: two or three sentences about you. Who you are, what you studied or built at school, why you started this, and the area you work in. A photo goes in images/.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap split">
+    <div>
+      <h2>Questions people ask.</h2>
+    </div>
+    <div>
+      <details>
+        <summary>Do I need to know any code?</summary>
+        <p>No. We build and launch the site, then show you how to change text and photos. If you'd rather not touch it, ask us to make the changes.</p>
+      </details>
+      <details>
+        <summary>What does it cost to keep running?</summary>
+        <p>The main ongoing cost is your domain name, which you pay to the registrar each year. Hosting is free. The quote covers our work to build the site. <span class="todo">TODO: add what updates after launch cost, if you charge for them.</span></p>
+      </details>
+      <details>
+        <summary>Can customers pay on the site?</summary>
+        <p>Yes, through payment links from Stripe, Square or PayPal. The customer pays on the provider's secure page, and the money goes to your account. We never handle card details.</p>
+      </details>
+      <details>
+        <summary>Will people be able to find the site on Google?</summary>
+        <p>We set up the page titles and descriptions properly, and we'll explain how to set up a free Google Business Profile. A new site still takes time to appear in search results, and nobody can promise a ranking.</p>
+      </details>
+      <details>
+        <summary>Are you students too?</summary>
+        <p><span class="todo">TODO: answer honestly, e.g. "Yes, we finished school recently and understand what starting out feels like."</span></p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- Enquire -->
+<section class="tint" id="enquire">
+  <div class="wrap split">
+    <div>
+      <h2>Tell us about your idea.</h2>
+      <p class="lede">A rough idea is fine. We'll reply with questions or a quote.</p>
+      <span class="hand">no pressure, just say hi</span>
+      <p class="contact-note">Prefer email? Write to <a id="mail-direct" href="mailto:hello@example.com">hello@example.com</a> <span class="todo">TODO: your real email address</span></p>
+    </div>
+    <form id="enquiry" novalidate>
+      <div class="row">
+        <div><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
+        <div><label for="f-email">Your email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+      </div>
+      <div>
+        <label for="f-pkg">Closest package</label>
+        <select id="f-pkg" name="pkg">
+          <option>Not sure yet</option>
+          <option>Starter</option>
+          <option>Business</option>
+          <option>Shop</option>
+        </select>
+      </div>
+      <div>
+        <label for="f-idea">What's the business idea?</label>
+        <textarea id="f-idea" name="idea" required></textarea>
+      </div>
+      <div>
+        <button class="btn" type="submit">Open email draft</button>
+      </div>
+      <p class="contact-note" id="f-msg" role="status">This opens your email app with the message filled in. Press send there to reach us.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; <span id="yr">2026</span> First Page. <span class="todo">TODO: ABN and trading details</span></span>
+    <span>Websites for school leavers starting out.</span>
+  </div>
+</footer>
+
+<script>
+/* Live preview in the hero */
+var SITES = {
+  tutoring: {
+    accent:"#2145e6", name:"Maya's Maths Tutoring",
+    head:"Maths that finally makes sense.", line:"One-on-one tutoring for Years 7 to 12.",
+    btn:"Book a free trial", items:["Years 7 to 10 maths","HSC Mathematics Advanced","Exam skills sessions"]
+  },
+  selling: {
+    accent:"#7a2e8e", name:"Wren & Wick Candles",
+    head:"Small-batch candles, poured by hand.", line:"Soy wax, cotton wicks, five scents.",
+    btn:"Shop the range", items:["Sea Salt, $28","Cedar Night, $28","Gift sets, $60"]
+  },
+  services: {
+    accent:"#12805c", name:"Tidy Yards Lawn Care",
+    head:"Your lawn, sorted every fortnight.", line:"Mowing and edging for your street.",
+    btn:"Get a quote", items:["Fortnightly mowing","Edging and hedging","Green waste removal"]
+  }
+};
+function showSite(key){
+  var s = SITES[key]; if(!s) return;
+  document.getElementById("mock").style.setProperty("--a", s.accent);
+  document.getElementById("m-name").textContent = s.name;
+  document.getElementById("m-head").textContent = s.head;
+  document.getElementById("m-line").textContent = s.line;
+  document.getElementById("m-btn").textContent = s.btn;
+  var box = document.getElementById("m-items"); box.innerHTML = "";
+  s.items.forEach(function(t){ var d = document.createElement("div"); d.textContent = t; box.appendChild(d); });
+  document.querySelectorAll(".chip").forEach(function(c){
+    c.setAttribute("aria-pressed", c.dataset.site === key ? "true" : "false");
+  });
+}
+document.querySelectorAll(".chip").forEach(function(c){
+  c.addEventListener("click", function(){ showSite(c.dataset.site); });
+});
+showSite("tutoring");
+
+/* Package buttons preselect the enquiry form */
+document.querySelectorAll("[data-pkg]").forEach(function(a){
+  a.addEventListener("click", function(){ document.getElementById("f-pkg").value = a.dataset.pkg; });
+});
+
+/* Enquiry form builds an email draft, so no form service is needed */
+var TO = "hello@example.com"; /* TODO: replace with your real email address */
+document.getElementById("enquiry").addEventListener("submit", function(e){
+  e.preventDefault();
+  var f = e.target, msg = document.getElementById("f-msg");
+  if(!f.name.value.trim() || !f.email.value.trim() || !f.idea.value.trim()){
+    msg.textContent = "Please fill in your name, your email and a line about the idea.";
+    return;
+  }
+  var body = "Name: " + f.name.value.trim() + "\nEmail: " + f.email.value.trim() +
+             "\nPackage: " + f.pkg.value + "\n\n" + f.idea.value.trim();
+  window.location.href = "mailto:" + TO + "?subject=" + encodeURIComponent("Website enquiry from " + f.name.value.trim()) +
+                         "&body=" + encodeURIComponent(body);
+  msg.textContent = "If your email app didn't open, copy your message and send it to " + TO + ".";
+});
+
+document.getElementById("yr").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
