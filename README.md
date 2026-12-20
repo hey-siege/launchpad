@@ -1,6 +1,6 @@
-# First Page
+# Launchpad Designs
 
-Marketing site for First Page, a small business that builds simple websites for school leavers starting out (tutoring, selling things, local services).
+Marketing site for Launchpad Designs, a small business that builds simple websites for school leavers starting out (tutoring, online shops, local services).
 
 It is one static page with no build step. GitHub Pages serves it straight from the root of the `main` branch, and changes pushed to `main` go live within a minute or two.
 
@@ -12,11 +12,23 @@ Anything still to be decided is marked with the word `TODO` and highlighted yell
 grep -n TODO index.html
 ```
 
-Fill each one in, then reload the page and check no yellow is left. The email address appears in two places (the visible link and the `TO` variable in the script at the bottom of `index.html`).
+Fill each one in, then reload the page and check no yellow is left. The email address appears in two places in the "Tell us about your idea" section: the "Prefer email?" link and the "Email us" button.
+
+## Connect the contact form
+
+The "Contact us" pop-up sends enquiries through [Web3Forms](https://web3forms.com), the same setup as Sandcastle Tutoring. The access key is already in the `access_key` field near the bottom of `index.html`. Enquiries go to the email address that key was registered with. To send them somewhere else, make a new key at web3forms.com and swap it in.
+
+## Add your drawings
+
+Spaces for hand-drawn illustrations are dashed boxes marked `class="drawing"` (search `index.html` for `drawing`). There are six in the "Hand-drawn illustrations" box under Packages (each labelled with where that drawing would go on a customer's site), three small ones beside "Who it's for", and one in the About section. To fill one, scan or photograph the drawing, save it in `images/` (a PNG with a transparent or white background works best), and replace everything inside the `<figure>` with:
+
+```
+<img src="images/your-drawing.png" alt="Short description of the drawing">
+```
 
 ## Change the name
 
-The working name "First Page" appears in the page title, the header, the About heading and the footer. Search for `First Page` in `index.html` and replace it. Settle the name before you choose the repository name, because the repository name becomes part of the web address.
+The name "Launchpad Designs" appears in the page title, the header, the About heading, the footer, and the subject line of contact form emails. To change it, search for `Launchpad Designs` in `index.html` and replace every match. Settle the name before you choose the repository name, because the repository name becomes part of the web address.
 
 ## Files
 

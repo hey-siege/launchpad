@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>First Page | Simple websites for school leavers starting a business</title>
-<meta name="description" content="We build simple, fast websites for school leavers starting out in tutoring, selling things and local services. You own the site, the domain and the code.">
-<meta name="theme-color" content="#f4f7fb">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232145e6'/%3E%3Cpath d='M20 46V18h20a8 8 0 0 1 0 16H28' fill='none' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>Launchpad Designs | Simple websites for school leavers starting a business</title>
+<meta name="description" content="We build simple, fast websites for school leavers starting out in tutoring, online shops and local services. You own the site, the domain and the code.">
+<meta name="theme-color" content="#f5f3ec">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232f6b4f'/%3E%3Cpath d='M20 46V18h20a8 8 0 0 1 0 16H28' fill='none' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 
 <style>
 /* Fonts are bundled in assets/fonts so the page loads nothing from other sites. */
@@ -18,15 +18,18 @@
 @font-face{font-family:"Caveat";font-weight:600;font-style:normal;font-display:swap;src:url("assets/fonts/caveat-latin-600-normal.woff2") format("woff2")}
 
 :root{
-  --paper:#f4f7fb;
-  --grid:#dce5f0;
-  --line:#c3d0e2;
-  --ink:#0e1a33;
-  --muted:#4a5873;
-  --biro:#2145e6;
-  --biro-dark:#1634b4;
-  --red:#d6293e;
+  --paper:#f5f3ec;
+  --grid:#e5e1d3;
+  --line:#d2ccb8;
+  --ink:#1c2420;
+  --muted:#545e57;
+  --biro:#2f6b4f;
+  --biro-dark:#22503a;
+  --red:#c0532a;
   --white:#ffffff;
+  --tint:#ece8db;
+  --soft:#eceee4;
+  --header:rgba(245,243,236,.92);
   --serif:"Fraunces",Georgia,"Times New Roman",serif;
   --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --hand:"Caveat","Bradley Hand","Segoe Script",cursive;
@@ -58,7 +61,7 @@ p{margin:0 0 1rem}
 .btn.ghost:hover{background:var(--biro);color:#fff}
 
 /* Header */
-header.site{position:sticky;top:0;z-index:10;background:rgba(244,247,251,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.site{position:sticky;top:0;z-index:10;background:var(--header);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0}
 .brand{font:600 1.35rem/1 var(--serif);color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:.55rem}
 .brand svg{width:28px;height:28px}
@@ -81,31 +84,81 @@ nav a.btn{color:#fff;padding:.65rem 1.1rem;font-size:.95rem}
 
 /* Live preview */
 .pick{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.9rem;align-items:center}
-.pick .note{font:600 1.45rem/1 var(--hand);color:var(--red);display:flex;align-items:center;gap:.4rem;margin-right:.4rem;transform:rotate(-2deg)}
-.pick .note svg{width:42px;height:24px}
-.chip{font:500 .95rem/1 var(--sans);padding:.6rem .95rem;border-radius:999px;border:1.5px solid var(--ink);background:var(--white);color:var(--ink);cursor:pointer}
-.chip:hover{background:#eaf0fb}
+.pick .note{flex-basis:100%;font:600 1.45rem/1 var(--hand);color:var(--red);display:flex;align-items:flex-end;gap:.4rem;margin:0 0 .1rem .3rem;transform:rotate(-2deg);transform-origin:left}
+.pick .note svg{width:34px;height:26px;transform:translateY(8px) rotate(25deg)}
+.chip{white-space:nowrap;font:500 .95rem/1 var(--sans);padding:.6rem .95rem;border-radius:999px;border:1.5px solid var(--ink);background:var(--white);color:var(--ink);cursor:pointer}
+.chip:hover{background:var(--soft)}
 .chip[aria-pressed="true"]{background:var(--ink);color:#fff}
 .browser{background:var(--white);border:1.5px solid var(--ink);border-radius:12px;box-shadow:6px 6px 0 var(--ink);overflow:hidden}
-.browser .top{display:flex;align-items:center;gap:.4rem;padding:.6rem .8rem;border-bottom:1.5px solid var(--ink);background:#eef3fa}
+.browser .top{display:flex;align-items:center;gap:.4rem;padding:.6rem .8rem;border-bottom:1.5px solid var(--ink);background:var(--soft)}
 .browser .dot{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--ink);background:var(--white)}
 .browser .url{margin-left:.6rem;flex:1;font-size:.78rem;color:var(--muted);background:var(--white);border:1px solid var(--line);border-radius:999px;padding:.25rem .8rem}
-.site-mock{--a:#2145e6;padding:1.4rem 1.4rem 1.6rem;min-height:330px;transition:--a .2s}
-.mock-nav{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;margin-bottom:1.8rem}
-.mock-nav strong{font:600 1rem/1 var(--serif)}
-.mock-nav span{color:var(--muted)}
-.mock-h{font:600 clamp(1.5rem,3vw,2rem)/1.1 var(--serif);margin-bottom:.5rem}
-.mock-p{color:var(--muted);font-size:.95rem;margin-bottom:1rem}
-.mock-btn{display:inline-block;background:var(--a);color:#fff;font:600 .85rem/1 var(--sans);padding:.65rem 1rem;border-radius:6px;margin-bottom:1.5rem}
-.mock-items{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
-.mock-items div{border:1.5px solid var(--a);border-radius:8px;padding:.7rem .6rem;font-size:.8rem;line-height:1.3;color:var(--ink)}
-.mock-items div::before{content:"";display:block;width:22px;height:4px;background:var(--a);border-radius:2px;margin-bottom:.5rem}
+/* Three example sites, each with its own layout */
+.site-mock{position:relative;height:360px;overflow:hidden}
+.mock{position:absolute;inset:0;font-size:.8rem;line-height:1.35;animation:mockin .25s ease}
+.mock[hidden]{display:none}
+.mock h4{margin:0}
+@keyframes mockin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* Tutoring: clean and academic, booking card beside the headline */
+.m-tutor{background:#fff;padding:1.1rem 1.3rem;color:#0e1a33}
+.mt-nav{display:flex;justify-content:space-between;align-items:center;padding-bottom:.8rem;border-bottom:1px solid #e3e9f3;margin-bottom:1.1rem}
+.mt-nav strong{font:600 .95rem/1 var(--serif);display:flex;align-items:center;gap:.4rem}
+.mt-nav strong::before{content:"\03C0";display:grid;place-items:center;width:1.4rem;height:1.4rem;border-radius:50%;background:#2145e6;color:#fff;font:600 .85rem/1 var(--serif)}
+.mt-nav span{color:#4a5873;font-size:.72rem;word-spacing:.5rem}
+.mt-hero{display:grid;grid-template-columns:1.4fr 1fr;gap:1rem;align-items:center;margin-bottom:1.1rem}
+.mt-kicker{font-size:.68rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#2145e6;margin:0 0 .4rem}
+.m-tutor h4{font:600 1.45rem/1.1 var(--serif);margin-bottom:.8rem}
+.mt-btn{display:inline-block;background:#2145e6;color:#fff;font-weight:600;padding:.55rem .85rem;border-radius:6px;font-size:.75rem}
+.mt-card{border:1.5px solid #2145e6;border-radius:10px;padding:.8rem;background:#f1f5ff;display:grid;gap:.15rem}
+.mt-card small{font-size:.66rem;color:#4a5873;text-transform:uppercase;letter-spacing:.05em}
+.mt-card b{font:600 1.05rem/1.2 var(--serif)}
+.mt-card span{font-size:.7rem;color:#d6293e;font-weight:600}
+.mt-subjects{list-style:none;margin:0 0 .9rem;padding:0;display:flex;flex-wrap:wrap;gap:.4rem}
+.mt-subjects li{background:#eef2fa;border-radius:999px;padding:.3rem .7rem;font-size:.72rem;font-weight:500}
+.mt-quote{border-left:3px solid #2145e6;padding:.1rem 0 .1rem .7rem;font:400 .85rem/1.35 var(--serif);font-style:italic;color:#4a5873}
+@media (max-width:480px){.mt-hero{grid-template-columns:1fr}.mt-card{display:none}}
+
+/* Online shop: warm, centred brand, product grid with a cart */
+.m-shop{background:#fbf6ef;color:#3a2340}
+.ms-bar{background:#5b2a6b;color:#f6e9f8;text-align:center;font-size:.66rem;letter-spacing:.04em;padding:.35rem}
+.ms-nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:.8rem 1.2rem .3rem;font-size:.68rem;text-transform:uppercase;letter-spacing:.08em}
+.ms-nav strong{font:600 1.2rem/1 var(--serif);text-transform:none;letter-spacing:0;color:#5b2a6b}
+.ms-nav span:last-child{text-align:right}
+.ms-sub{text-align:center;color:#7a5e80;font-size:.74rem;margin:0 0 .9rem}
+.ms-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;padding:0 1.2rem}
+.ms-item{background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 1px 3px rgba(58,35,64,.12)}
+.ms-photo{height:112px;display:grid;place-items:end center;padding-bottom:16px}
+.ms-photo.p1{background:#dceaf0}.ms-photo.p2{background:#e8dccd}.ms-photo.p3{background:#efd9e6}
+.ms-photo i{position:relative;width:34px;height:42px;border-radius:4px 4px 7px 7px;background:#fff;box-shadow:inset 0 -12px 0 rgba(91,42,107,.15)}
+.ms-photo i::before{content:"";position:absolute;left:50%;top:-14px;width:8px;height:12px;margin-left:-4px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#f2a33a}
+.ms-photo i::after{content:"";position:absolute;left:50%;top:-3px;width:1.5px;height:4px;margin-left:-.75px;background:#3a2340}
+.ms-info{padding:.5rem .6rem .6rem;display:flex;justify-content:space-between;gap:.3rem;font-size:.72rem}
+.ms-info b{font-weight:600}
+.ms-info span{color:#5b2a6b;font-weight:600}
+.ms-cta{text-align:center;margin-top:.9rem}
+.ms-cta span{display:inline-block;border:1.5px solid #5b2a6b;color:#5b2a6b;border-radius:999px;padding:.45rem 1rem;font-size:.72rem;font-weight:600}
+
+/* Local services: bold full-colour banner and a price list */
+.m-serv{background:#fff;color:#0f2a1f}
+.mv-hero{background:#12805c;color:#fff;padding:1rem 1.3rem 1.3rem;position:relative;overflow:hidden}
+.mv-hero::after{content:"";position:absolute;right:-30px;bottom:-40px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.08);box-shadow:-60px -30px 0 -20px rgba(255,255,255,.06)}
+.mv-nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
+.mv-nav strong{font:700 .85rem/1 var(--sans);letter-spacing:.12em}
+.mv-call{background:#fff;color:#12805c;border-radius:999px;padding:.3rem .7rem;font-size:.68rem;font-weight:600}
+.m-serv h4{font:700 1.5rem/1.05 var(--sans);letter-spacing:-.02em;max-width:15ch;margin-bottom:.45rem}
+.mv-hero p{margin:0 0 .8rem;color:#d4f0e4;font-size:.76rem}
+.mv-btn{display:inline-block;background:#f5c542;color:#0f2a1f;font-weight:700;padding:.5rem .85rem;border-radius:4px;font-size:.74rem}
+.mv-prices{list-style:none;margin:0;padding:.6rem 1.3rem}
+.mv-prices li{display:flex;justify-content:space-between;align-items:center;padding:.5rem 0;border-bottom:1px dashed #cfe3da;font-size:.76rem}
+.mv-prices li span::before{content:"\2713";color:#12805c;font-weight:700;margin-right:.5rem}
+.mv-prices b{color:#12805c}
 .caption{font-size:.85rem;color:var(--muted);margin-top:1rem}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
 /* Sections */
 section{padding:5rem 0}
-section.tint{background:#e9eff8;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+section.tint{background:var(--tint);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .head{max-width:44rem;margin-bottom:2.8rem}
 .head h2{margin-bottom:1rem}
 
@@ -128,7 +181,40 @@ section.tint{background:#e9eff8;border-top:1px solid var(--line);border-bottom:1
 .pkg li{position:relative;padding:.5rem 0 .5rem 1.6rem;border-top:1px solid var(--line);font-size:.97rem}
 .pkg li::before{content:"";position:absolute;left:.1rem;top:.95rem;width:.55rem;height:.3rem;border-left:2.5px solid var(--biro);border-bottom:2.5px solid var(--biro);transform:rotate(-45deg)}
 .pkg .btn{text-align:center}
+/* Starter is the featured package */
+.pkg.featured{position:relative;border:2.5px solid var(--biro);box-shadow:7px 7px 0 var(--biro);padding-top:2.3rem}
+.pkg.featured h3{font-size:1.65rem}
+.pkg .badge{position:absolute;top:-.85rem;left:1.4rem;background:var(--biro);color:#fff;font:600 .78rem/1 var(--sans);letter-spacing:.05em;text-transform:uppercase;padding:.45rem .8rem;border-radius:999px}
+.pkg .nudge{font:600 1.35rem/1.1 var(--hand);color:var(--red);transform:rotate(-2deg);transform-origin:left;margin:-.5rem 0 1rem}
+@media (min-width:901px){.pkg.featured{margin-top:-1rem}}
 .fine{font-size:.95rem;color:var(--muted);margin-top:1.6rem;max-width:60ch}
+
+/* Hand-drawn illustrations, included with every package */
+.addon{margin-top:2.5rem;background:var(--white);border:1.5px solid var(--ink);border-radius:6px;padding:1.8rem 1.6rem;display:grid;grid-template-columns:1fr 1.2fr;gap:2.5rem;align-items:center;box-shadow:6px 6px 0 var(--ink)}
+@media (max-width:900px){.addon{grid-template-columns:1fr;gap:1.8rem}}
+.addon .tag{font:600 .8rem/1 var(--sans);letter-spacing:.06em;color:var(--biro);margin-bottom:.6rem;display:block}
+.addon h3{margin-bottom:.5rem}
+.addon .price{font:600 2rem/1 var(--hand);color:var(--red);display:inline-block;transform:rotate(-2deg);margin:.2rem 0 1rem}
+.addon ul{list-style:none;margin:0 0 1.4rem;padding:0}
+.addon li{position:relative;padding:.45rem 0 .45rem 1.6rem;border-top:1px solid var(--line);font-size:.97rem}
+.addon li::before{content:"";position:absolute;left:.1rem;top:.9rem;width:.55rem;height:.3rem;border-left:2.5px solid var(--red);border-bottom:2.5px solid var(--red);transform:rotate(-45deg)}
+.doodles{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+@media (max-width:520px){.doodles{grid-template-columns:1fr 1fr}}
+
+/* Drawing placeholders. Swap the inner content for <img src="images/your-drawing.png" alt="..."> */
+.drawing{position:relative;margin:0;aspect-ratio:1/1;border:2px dashed var(--line);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;text-align:center;padding:1rem;color:var(--muted);background:
+  repeating-linear-gradient(-45deg,transparent 0 10px,rgba(210,204,184,.3) 10px 11px),var(--paper)}
+.drawing svg{width:38px;height:38px;flex:none}
+.drawing figcaption{font:600 1.25rem/1.1 var(--hand);color:var(--ink)}
+.drawing .todo{font-size:.78rem;line-height:1.35}
+.drawing:nth-child(3n+1){transform:rotate(-1.2deg)}
+.drawing:nth-child(3n+2){transform:rotate(.8deg)}
+.drawing img{width:100%;height:100%;object-fit:contain}
+.drawing.wide{aspect-ratio:16/9}
+.drawing.small{width:84px;height:84px;padding:.4rem;aspect-ratio:auto;transform:none}
+.drawing.small svg{display:none}
+.drawing:has(img){border:0;background:none;padding:0}
+.ruled li.with-drawing{display:grid;grid-template-columns:84px 1fr;gap:1.2rem;align-items:center}
 
 /* How it works: a real sequence, so numbered */
 .steps{list-style:none;margin:0;padding:0;counter-reset:s;border-top:1.5px solid var(--ink)}
@@ -159,12 +245,36 @@ details[open] summary::after{content:"\2212"}
 details p{margin:.8rem 0 0;color:var(--muted);max-width:62ch}
 
 /* Enquiry */
-form{background:var(--white);border:1.5px solid var(--ink);border-radius:6px;padding:1.8rem 1.6rem;display:grid;gap:1.1rem}
-label{font-weight:600;font-size:.95rem;display:block;margin-bottom:.35rem}
-input,select,textarea{width:100%;font:inherit;font-size:1rem;padding:.75rem .85rem;border:1.5px solid var(--ink);border-radius:6px;background:var(--paper);color:var(--ink)}
-textarea{min-height:130px;resize:vertical}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
-@media (max-width:600px){.row{grid-template-columns:1fr}}
+.enquire-card{background:var(--white);border:1.5px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 var(--ink);padding:1.8rem 1.6rem}
+.enquire-card h3{margin-bottom:.4rem}
+.enquire-card .actions{display:flex;flex-wrap:wrap;gap:.7rem;margin:1.2rem 0 1rem}
+.btn[disabled]{opacity:.6;cursor:wait}
+
+/* Floating contact button and pop-up form (same pattern as Sandcastle Tutoring) */
+.contact-fab{position:fixed;right:1rem;bottom:1rem;z-index:30;display:inline-flex;align-items:center;gap:.5rem;box-shadow:0 6px 20px rgba(28,36,32,.25)}
+.contact-fab svg{width:16px;height:16px}
+.contact-dialog{width:min(100% - 2rem,34rem);max-height:calc(100dvh - 2rem);padding:0;border:1.5px solid var(--ink);border-radius:10px;color:var(--ink);background:var(--paper);box-shadow:8px 8px 0 var(--ink)}
+.contact-dialog::backdrop{background:rgba(28,36,32,.55)}
+.contact-dialog .inner{padding:clamp(1.25rem,4vw,2rem)}
+.contact-dialog .top{display:flex;justify-content:space-between;align-items:start;gap:1rem}
+.contact-dialog h2{font-size:1.9rem}
+.contact-dialog .intro{color:var(--muted);margin:.5rem 0 0}
+.contact-dialog .close{flex:none;width:2.4rem;height:2.4rem;border-radius:50%;border:0;background:var(--tint);color:var(--ink);font-size:1.5rem;line-height:1;cursor:pointer}
+.contact-dialog .close:hover{background:var(--line)}
+.contact-dialog form{margin-top:1.25rem;display:grid;gap:1rem}
+.contact-dialog label{display:grid;gap:.3rem;font-weight:600;font-size:.95rem}
+.contact-dialog .optional{font-weight:400;color:var(--muted)}
+.contact-dialog input,.contact-dialog select,.contact-dialog textarea{width:100%;font:inherit;font-weight:400;font-size:1rem;color:var(--ink);background:var(--white);padding:.65rem .8rem;border:1.5px solid var(--line);border-radius:6px}
+.contact-dialog input:focus,.contact-dialog select:focus,.contact-dialog textarea:focus{outline:3px solid var(--biro);outline-offset:1px;border-color:var(--biro)}
+.contact-dialog textarea{min-height:7rem;resize:vertical}
+.contact-dialog .two{display:grid;gap:1rem;grid-template-columns:1fr}
+@media (min-width:30rem){.contact-dialog .two{grid-template-columns:1fr 1fr}}
+.contact-dialog .honey{position:absolute;left:-9999px}
+.contact-dialog button[type="submit"]{justify-self:start}
+.form-status{min-height:1.5em;font-weight:600;margin:0}
+.form-status.error{color:#a12b1f}
+.form-done{margin-top:1.25rem}
+.form-done p+p{color:var(--muted)}
 .hand{font:600 1.7rem/1.1 var(--hand);color:var(--red);transform:rotate(-1.5deg);display:inline-block;margin-bottom:1rem}
 .contact-note{font-size:.93rem;color:var(--muted);margin:0}
 
@@ -177,9 +287,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem
 
 <header class="site">
   <div class="wrap bar">
-    <a class="brand" href="#top" aria-label="First Page home">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#2145e6"/><path d="M20 46V18h20a8 8 0 0 1 0 16H28" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      First Page
+    <a class="brand" href="#top" aria-label="Launchpad Designs home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" style="fill:var(--biro)"/><path d="M20 46V18h20a8 8 0 0 1 0 16H28" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Launchpad Designs
     </a>
     <nav aria-label="Main">
       <ul>
@@ -187,7 +297,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem
         <li class="hide-s"><a href="#packages">Packages</a></li>
         <li class="hide-s"><a href="#how">How it works</a></li>
         <li class="hide-s"><a href="#faq">Questions</a></li>
-        <li><a class="btn" href="#enquire">Ask for a quote</a></li>
+        <li><a class="btn" href="#enquire" data-open-contact aria-haspopup="dialog">Ask for a quote</a></li>
       </ul>
     </nav>
   </div>
@@ -203,7 +313,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem
       <h1>A proper website for your first business.</h1>
       <p class="lede">You've just finished school and you have an idea: tutoring, a small shop, a local service. We build the simple, fast website that makes it look real, then hand it over so it belongs to you.</p>
       <div class="actions">
-        <a class="btn" href="#enquire">Ask for a quote</a>
+        <a class="btn" href="#enquire" data-open-contact aria-haspopup="dialog">Ask for a quote</a>
         <a class="btn ghost" href="#packages">See the packages</a>
       </div>
     </div>
@@ -211,20 +321,55 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem
     <div>
       <div class="pick" role="group" aria-label="Choose an example business">
         <span class="note" aria-hidden="true">try one
-          <svg viewBox="0 0 42 24" fill="none" stroke="#d6293e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4c12-4 24 0 32 14"/><path d="M26 17l8 2 1-9"/></svg>
+          <svg viewBox="0 0 42 24" fill="none" style="stroke:var(--red)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4c12-4 24 0 32 14"/><path d="M26 17l8 2 1-9"/></svg>
         </span>
         <button class="chip" type="button" data-site="tutoring" aria-pressed="true">Tutoring</button>
-        <button class="chip" type="button" data-site="selling" aria-pressed="false">Selling things</button>
+        <button class="chip" type="button" data-site="shop" aria-pressed="false">Online shop</button>
         <button class="chip" type="button" data-site="services" aria-pressed="false">Local services</button>
       </div>
       <div class="browser" aria-live="polite">
-        <div class="top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">yourbusiness.com.au</span></div>
-        <div class="site-mock" id="mock">
-          <div class="mock-nav"><strong id="m-name"></strong><span>About &nbsp; Services &nbsp; Contact</span></div>
-          <div class="mock-h" id="m-head"></div>
-          <p class="mock-p" id="m-line"></p>
-          <span class="mock-btn" id="m-btn"></span>
-          <div class="mock-items" id="m-items"></div>
+        <div class="top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url" id="m-url">yourtutoringsite.com.au</span></div>
+        <div class="site-mock">
+
+          <div class="mock m-tutor" data-mock="tutoring" data-url="yourtutoringsite.com.au">
+            <div class="mt-nav"><strong></strong><span>Subjects Results Book</span></div>
+            <div class="mt-hero">
+              <div>
+                <h4>Maths that finally makes sense.</h4>
+                <span class="mt-btn">Book a free trial</span>
+              </div>
+              <div class="mt-card"><small>Next free trial</small><b>Sat, 10:00am</b><span>2 spots left</span></div>
+            </div>
+            <ul class="mt-subjects"><li>Years 7 to 10</li><li>HSC Maths Advanced</li><li>Exam skills</li></ul>
+            <p class="mt-quote">"I finally get what calculus is asking me to do."</p>
+          </div>
+
+          <div class="mock m-shop" data-mock="shop" data-url="yourshop.com.au" hidden>
+            <div class="ms-bar">Free local pickup every Saturday</div>
+            <div class="ms-nav"><span>Shop &nbsp; About</span><strong>Shop</strong><span>Cart (0)</span></div>
+            <p class="ms-sub">Small-batch soy candles, poured by hand.</p>
+            <div class="ms-grid">
+              <div class="ms-item"><div class="ms-photo p1"><i></i></div><div class="ms-info"><b>Sea Salt</b><span>$28</span></div></div>
+              <div class="ms-item"><div class="ms-photo p2"><i></i></div><div class="ms-info"><b>Cedar Night</b><span>$28</span></div></div>
+              <div class="ms-item"><div class="ms-photo p3"><i></i></div><div class="ms-info"><b>Gift set</b><span>$60</span></div></div>
+            </div>
+            <div class="ms-cta"><span>Shop all scents</span></div>
+          </div>
+
+          <div class="mock m-serv" data-mock="services" data-url="yourservice.com.au" hidden>
+            <div class="mv-hero">
+              <div class="mv-nav"><span class="mv-call">Book online</span></div>
+              <h4>Your lawn, sorted every fortnight.</h4>
+              <p>Mowing and edging for your street and the next one over.</p>
+              <span class="mv-btn">Get a free quote</span>
+            </div>
+            <ul class="mv-prices">
+              <li><span>Fortnightly mowing</span><b>from $45</b></li>
+              <li><span>Edging and hedging</span><b>from $30</b></li>
+              <li><span>Green waste removal</span><b>from $25</b></li>
+            </ul>
+          </div>
+
         </div>
       </div>
       <p class="caption">Example sites only. Yours gets your name, your photos and your words.</p>
@@ -240,17 +385,26 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem
       <p class="lede">You don't need a huge site. You need something clear that a parent, a customer or a local group can read on their phone and act on.</p>
     </div>
     <ul class="ruled">
-      <li>
-        <h3>Tutoring and coaching</h3>
-        <p>Say what you teach, show your results, and let families send an enquiry without a chain of messages.</p>
+      <li class="with-drawing">
+        <figure class="drawing small"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19l-4 1z"/><path d="M14 7l3 3"/></svg><span class="todo">TODO: tutoring doodle</span></figure>
+        <div>
+          <h3>Tutoring and coaching</h3>
+          <p>Say what you teach, show your results, and let families send an enquiry without a chain of messages.</p>
+        </div>
       </li>
-      <li>
-        <h3>Selling things</h3>
-        <p>Handmade goods, prints, baking, second-hand finds. Photos, prices and a way to pay, without the cost of a full online store.</p>
+      <li class="with-drawing">
+        <figure class="drawing small"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19l-4 1z"/><path d="M14 7l3 3"/></svg><span class="todo">TODO: shop doodle</span></figure>
+        <div>
+          <h3>Online shops</h3>
+          <p>Handmade goods, prints, baking, second-hand finds. Photos, prices and a way to pay, without the cost of a full online store.</p>
+        </div>
       </li>
-      <li>
-        <h3>Local services</h3>
-        <p>Lawns, car washing, dog walking, photography. A page that tells people what you do, where you work and how to book.</p>
+      <li class="with-drawing">
+        <figure class="drawing small"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19l-4 1z"/><path d="M14 7l3 3"/></svg><span class="todo">TODO: services doodle</span></figure>
+        <div>
+          <h3>Local services</h3>
+          <p>Lawns, car washing, dog walking, photography. A page that tells people what you do, where you work and how to book.</p>
+        </div>
       </li>
     </ul>
   </div>
@@ -264,16 +418,18 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem
       <p class="lede">Every business is different, so every site is quoted. Pick the closest one and we'll adjust it to fit.</p>
     </div>
     <div class="pkgs">
-      <article class="pkg">
+      <article class="pkg featured">
+        <span class="badge">Best place to start</span>
         <h3>Starter</h3>
         <p class="for">One page that says who you are and how to get in touch.</p>
+        <p class="nudge">everything a first business needs</p>
         <ul>
-          <li>One scrolling page with about, services and an enquiry form</li>
-          <li>Looks right on phones, tablets and laptops</li>
-          <li>Your own domain name connected</li>
-          <li>Free hosting set up in your name</li>
+          <li>One scrolling page with sections for: about, services and an enquiry form</li>
+          <li>Formatted for phones, tablets and laptops</li>
+          <li>Your own domain name connected and hosting set up for you*</li>
+          <li>Hand-drawn illustrations</li>
         </ul>
-        <a class="btn ghost" href="#enquire" data-pkg="Starter">Ask for a quote</a>
+        <a class="btn" href="#enquire" data-pkg="Starter" data-open-contact aria-haspopup="dialog">Start with Starter</a>
       </article>
       <article class="pkg">
         <h3>Business</h3>
@@ -282,9 +438,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem
           <li>Everything in Starter</li>
           <li>Extra pages for services, pricing, questions and testimonials</li>
           <li>Booking link or enquiry form that emails you</li>
+          <li>Detailed SEO research and setup</li>
           <li>Page titles and descriptions set up so Google can read the site</li>
         </ul>
-        <a class="btn ghost" href="#enquire" data-pkg="Business">Ask for a quote</a>
+        <a class="btn ghost" href="#enquire" data-pkg="Business" data-open-contact aria-haspopup="dialog">Ask for a quote</a>
       </article>
       <article class="pkg">
         <h3>Shop</h3>
@@ -295,10 +452,60 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem
           <li>Payment links from Stripe, Square or PayPal, so customers can pay without a full store</li>
           <li>Order or pre-order enquiry form</li>
         </ul>
-        <a class="btn ghost" href="#enquire" data-pkg="Shop">Ask for a quote</a>
+        <a class="btn ghost" href="#enquire" data-pkg="Shop" data-open-contact aria-haspopup="dialog">Ask for a quote</a>
       </article>
     </div>
-    <p class="fine">Need stock counts, shipping rules or hundreds of products? That's a bigger build than a Shop package. Tell us what you have in mind and we'll say so honestly.</p>
+    <p class="fine">* Domain name and hosting are included according to ongoing subscriptions. Questions? <a href="#faq" data-open-faq>See our FAQ</a>.</p>
+
+    <div class="addon" id="drawings">
+      <div>
+        <span class="tag">Included with every package</span>
+        <h3>Hand-drawn illustrations</h3>
+        <span class="price">(at no extra cost)</span>
+        <p>Every site we build comes with custom illustrations, drawn by hand, helping to make your site look unique and personal. Places they can go:</p>
+        <ul>
+          <li>Your logo, or a mascot or character for the business</li>
+          <li>A header drawing at the top of your home page</li>
+          <li>Icons for each of your services or products</li>
+          <li>A sketch of you in the About section</li>
+          <li>A little map of the area you work in</li>
+          <li>Doodles, dividers and borders between sections</li>
+        </ul>
+        <p class="contact-note">You pick the style, see sketches first, and can use the drawings on flyers and socials too.</p>
+      </div>
+      <div class="doodles" aria-label="Examples of where illustrations go">
+        <figure class="drawing">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19l-4 1z"/><path d="M14 7l3 3"/></svg>
+          <figcaption>your logo</figcaption>
+          <span class="todo">TODO: drawing</span>
+        </figure>
+        <figure class="drawing">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19l-4 1z"/><path d="M14 7l3 3"/></svg>
+          <figcaption>home page header</figcaption>
+          <span class="todo">TODO: drawing</span>
+        </figure>
+        <figure class="drawing">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19l-4 1z"/><path d="M14 7l3 3"/></svg>
+          <figcaption>service icons</figcaption>
+          <span class="todo">TODO: drawing</span>
+        </figure>
+        <figure class="drawing">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19l-4 1z"/><path d="M14 7l3 3"/></svg>
+          <figcaption>you, sketched</figcaption>
+          <span class="todo">TODO: drawing</span>
+        </figure>
+        <figure class="drawing">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19l-4 1z"/><path d="M14 7l3 3"/></svg>
+          <figcaption>a local map</figcaption>
+          <span class="todo">TODO: drawing</span>
+        </figure>
+        <figure class="drawing">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19l-4 1z"/><path d="M14 7l3 3"/></svg>
+          <figcaption>dividers &amp; doodles</figcaption>
+          <span class="todo">TODO: drawing</span>
+        </figure>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -307,7 +514,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem
   <div class="wrap split">
     <div>
       <h2>How it works.</h2>
-      <p class="lede">Four steps, and you see something real early.</p>
+      <p class="lede">Four easy steps to get your site up and running, so you can focus on actually building your business.</p>
     </div>
     <ol class="steps">
       <li>
@@ -319,13 +526,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem
       <li>
         <div>
           <h3>See a first draft</h3>
-          <p>We send you a working version to click through on your own phone. Usual turnaround: <span class="todo">TODO: add your real turnaround, e.g. about a week</span>.</p>
+          <p>We send you a working version to click through on your own phone or laptop. Usual turnaround: about a week.</p>
         </div>
       </li>
       <li>
         <div>
           <h3>Ask for changes</h3>
-          <p>Change the words, swap the photos, move things around. <span class="todo">TODO: say how many rounds of changes are included</span>.</p>
+          <p>Change the words, swap the photos, move things around, and we'll make the adjustments for you.</p>
         </div>
       </li>
       <li>
@@ -343,7 +550,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem
   <div class="wrap own">
     <div>
       <h2>You own all of it.</h2>
-      <p class="lede">If you stop working with us, your site doesn't go anywhere. There's no monthly lock-in and nothing to rescue.</p>
+      <p class="lede">You'll have full control over your site, including the domain name, the site files, and the hosting.</p>
     </div>
     <dl>
       <dt>The domain name</dt>
@@ -374,10 +581,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem
 <section class="tint" id="about">
   <div class="wrap split">
     <div>
-      <h2>Who's behind First Page.</h2>
+      <h2>Who's behind Launchpad Designs</h2>
     </div>
     <div>
       <p><span class="todo">TODO: two or three sentences about you. Who you are, what you studied or built at school, why you started this, and the area you work in. A photo goes in images/.</span></p>
+      <figure class="drawing wide" style="margin-top:1.5rem;max-width:420px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19l-4 1z"/><path d="M14 7l3 3"/></svg>
+        <figcaption>a drawing of us</figcaption>
+        <span class="todo">TODO: hand-drawn self-portrait or a sketch of your workspace</span>
+      </figure>
     </div>
   </div>
 </section>
@@ -402,6 +614,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem
         <p>Yes, through payment links from Stripe, Square or PayPal. The customer pays on the provider's secure page, and the money goes to your account. We never handle card details.</p>
       </details>
       <details>
+        <summary>Do all sites come with hand-drawn illustrations?</summary>
+        <p>Yes, every package includes them at no extra cost. We draw custom illustrations by hand for your site: your logo, a header drawing, icons for your services or products, a little map, or doodles between sections. You see sketches before anything goes on the site, and you can use the finished drawings anywhere you like. <span class="todo">TODO: confirm how many drawings and rounds of changes are included.</span></p>
+      </details>
+      <details>
         <summary>Will people be able to find the site on Google?</summary>
         <p>We set up the page titles and descriptions properly, and we'll explain how to set up a free Google Business Profile. A new site still takes time to appear in search results, and nobody can promise a ranking.</p>
       </details>
@@ -422,68 +638,86 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem
       <span class="hand">no pressure, just say hi</span>
       <p class="contact-note">Prefer email? Write to <a id="mail-direct" href="mailto:hello@example.com">hello@example.com</a> <span class="todo">TODO: your real email address</span></p>
     </div>
-    <form id="enquiry" novalidate>
-      <div class="row">
-        <div><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
-        <div><label for="f-email">Your email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+    <div class="enquire-card">
+      <h3>Send us a message</h3>
+      <p class="contact-note">Takes a minute. Tell us your name, the idea and which package looks closest, and we'll reply by email.</p>
+      <div class="actions">
+        <a class="btn" href="#enquire" data-open-contact aria-haspopup="dialog">Contact us</a>
+        <a class="btn ghost" id="mail-btn" href="mailto:hello@example.com?subject=Website%20enquiry">Email us</a>
       </div>
-      <div>
-        <label for="f-pkg">Closest package</label>
-        <select id="f-pkg" name="pkg">
-          <option>Not sure yet</option>
-          <option>Starter</option>
-          <option>Business</option>
-          <option>Shop</option>
-        </select>
-      </div>
-      <div>
-        <label for="f-idea">What's the business idea?</label>
-        <textarea id="f-idea" name="idea" required></textarea>
-      </div>
-      <div>
-        <button class="btn" type="submit">Open email draft</button>
-      </div>
-      <p class="contact-note" id="f-msg" role="status">This opens your email app with the message filled in. Press send there to reach us.</p>
-    </form>
+      <p class="contact-note">We usually reply within <span class="todo">TODO: e.g. a day</span>.</p>
+    </div>
   </div>
 </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>&copy; <span id="yr">2026</span> First Page. <span class="todo">TODO: ABN and trading details</span></span>
+    <span>&copy; <span id="yr">2026</span> Launchpad Designs. <span class="todo">TODO: ABN and trading details</span></span>
     <span>Websites for school leavers starting out.</span>
   </div>
 </footer>
 
+<button class="btn contact-fab" type="button" data-open-contact aria-haspopup="dialog">Contact us<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M1 8.74c0 .983.713 1.825 1.69 1.943.764.092 1.534.164 2.31.216v2.351a.75.75 0 0 0 1.28.53l2.51-2.51c.182-.181.427-.286.684-.294a44.298 44.298 0 0 0 3.837-.293C14.287 10.565 15 9.723 15 8.74V4.26c0-.983-.713-1.825-1.69-1.943a44.447 44.447 0 0 0-10.62 0C1.712 2.435 1 3.277 1 4.26v4.482Z"/></svg></button>
+
+<dialog class="contact-dialog" id="contact-dialog" aria-labelledby="contact-title">
+  <div class="inner">
+    <div class="top">
+      <h2 id="contact-title">Tell us about your idea</h2>
+      <button class="close" type="button" data-close-contact aria-label="Close">&times;</button>
+    </div>
+    <p class="intro">A rough idea is fine. We'll reply by email with questions or a quote.</p>
+
+    <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+      <!-- Web3Forms access key: enquiries go to the email this key is registered to (manage at web3forms.com). -->
+      <input type="hidden" name="access_key" value="7277146b-ab2e-4802-95f4-5f0a2d16a574">
+      <input type="hidden" name="subject" value="New enquiry from the Launchpad Designs website">
+      <input type="hidden" name="from_name" value="Launchpad Designs website">
+      <input type="checkbox" name="botcheck" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <div class="two">
+        <label>Your name
+          <input type="text" name="name" required autocomplete="name">
+        </label>
+        <label>Email
+          <input type="email" name="email" required autocomplete="email">
+        </label>
+      </div>
+      <div class="two">
+        <label><span>Phone <span class="optional">(optional)</span></span>
+          <input type="tel" name="phone" autocomplete="tel">
+        </label>
+        <label>Closest package
+          <select name="package">
+            <option>Not sure yet</option>
+            <option>Starter</option>
+            <option>Business</option>
+            <option>Shop</option>
+          </select>
+        </label>
+      </div>
+      <label>What's the business idea?
+        <textarea name="message" required placeholder="What you do, who it's for, and any sites you like"></textarea>
+      </label>
+      <p class="form-status" role="status" aria-live="polite"></p>
+      <button class="btn" type="submit">Send message</button>
+    </form>
+
+    <div class="form-done" hidden>
+      <p><strong>Thanks, your message is on its way.</strong></p>
+      <p>We'll reply to the email address you gave us.</p>
+    </div>
+  </div>
+</dialog>
+
 <script>
 /* Live preview in the hero */
-var SITES = {
-  tutoring: {
-    accent:"#2145e6", name:"Maya's Maths Tutoring",
-    head:"Maths that finally makes sense.", line:"One-on-one tutoring for Years 7 to 12.",
-    btn:"Book a free trial", items:["Years 7 to 10 maths","HSC Mathematics Advanced","Exam skills sessions"]
-  },
-  selling: {
-    accent:"#7a2e8e", name:"Wren & Wick Candles",
-    head:"Small-batch candles, poured by hand.", line:"Soy wax, cotton wicks, five scents.",
-    btn:"Shop the range", items:["Sea Salt, $28","Cedar Night, $28","Gift sets, $60"]
-  },
-  services: {
-    accent:"#12805c", name:"Tidy Yards Lawn Care",
-    head:"Your lawn, sorted every fortnight.", line:"Mowing and edging for your street.",
-    btn:"Get a quote", items:["Fortnightly mowing","Edging and hedging","Green waste removal"]
-  }
-};
 function showSite(key){
-  var s = SITES[key]; if(!s) return;
-  document.getElementById("mock").style.setProperty("--a", s.accent);
-  document.getElementById("m-name").textContent = s.name;
-  document.getElementById("m-head").textContent = s.head;
-  document.getElementById("m-line").textContent = s.line;
-  document.getElementById("m-btn").textContent = s.btn;
-  var box = document.getElementById("m-items"); box.innerHTML = "";
-  s.items.forEach(function(t){ var d = document.createElement("div"); d.textContent = t; box.appendChild(d); });
+  document.querySelectorAll("[data-mock]").forEach(function(m){
+    var on = m.dataset.mock === key;
+    m.hidden = !on;
+    if(on) document.getElementById("m-url").textContent = m.dataset.url;
+  });
   document.querySelectorAll(".chip").forEach(function(c){
     c.setAttribute("aria-pressed", c.dataset.site === key ? "true" : "false");
   });
@@ -493,26 +727,55 @@ document.querySelectorAll(".chip").forEach(function(c){
 });
 showSite("tutoring");
 
-/* Package buttons preselect the enquiry form */
-document.querySelectorAll("[data-pkg]").forEach(function(a){
-  a.addEventListener("click", function(){ document.getElementById("f-pkg").value = a.dataset.pkg; });
-});
+/* Pop-up contact form, sent through Web3Forms (same setup as Sandcastle Tutoring) */
+(function(){
+  var dialog = document.getElementById("contact-dialog");
+  var form = document.getElementById("contact-form");
+  var done = dialog.querySelector(".form-done");
+  var status = form.querySelector(".form-status");
+  var submit = form.querySelector('button[type="submit"]');
 
-/* Enquiry form builds an email draft, so no form service is needed */
-var TO = "hello@example.com"; /* TODO: replace with your real email address */
-document.getElementById("enquiry").addEventListener("submit", function(e){
-  e.preventDefault();
-  var f = e.target, msg = document.getElementById("f-msg");
-  if(!f.name.value.trim() || !f.email.value.trim() || !f.idea.value.trim()){
-    msg.textContent = "Please fill in your name, your email and a line about the idea.";
-    return;
-  }
-  var body = "Name: " + f.name.value.trim() + "\nEmail: " + f.email.value.trim() +
-             "\nPackage: " + f.pkg.value + "\n\n" + f.idea.value.trim();
-  window.location.href = "mailto:" + TO + "?subject=" + encodeURIComponent("Website enquiry from " + f.name.value.trim()) +
-                         "&body=" + encodeURIComponent(body);
-  msg.textContent = "If your email app didn't open, copy your message and send it to " + TO + ".";
-});
+  // Without <dialog> support, the buttons just go to the enquiry section.
+  if(typeof dialog.showModal !== "function") return;
+
+  document.querySelectorAll("[data-open-contact]").forEach(function(b){
+    b.addEventListener("click", function(e){
+      e.preventDefault();
+      form.hidden = false; done.hidden = true;
+      status.textContent = ""; status.classList.remove("error");
+      if(b.dataset.pkg) form.package.value = b.dataset.pkg;
+      dialog.showModal();
+    });
+  });
+  dialog.querySelector("[data-close-contact]").addEventListener("click", function(){ dialog.close(); });
+  dialog.addEventListener("click", function(e){ if(e.target === dialog) dialog.close(); });
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    if(form.access_key.value.indexOf("TODO") === 0){
+      status.classList.add("error");
+      status.textContent = "The form isn't connected yet. Please email us instead.";
+      return;
+    }
+    submit.disabled = true;
+    status.classList.remove("error");
+    status.textContent = "Sending...";
+    fetch(form.action, { method:"POST", headers:{ "Accept":"application/json" }, body:new FormData(form) })
+      .then(function(r){
+        return r.text().then(function(t){
+          var d = {}; try { d = JSON.parse(t); } catch(err) {}
+          if(!r.ok || String(d.success) !== "true") throw new Error(d.message || ("HTTP " + r.status));
+        });
+      })
+      .then(function(){ form.reset(); form.hidden = true; done.hidden = false; status.textContent = ""; })
+      .catch(function(err){
+        status.classList.add("error");
+        status.textContent = "Sorry, that didn't send. Please try again, or email us directly.";
+        if(window.console) console.warn("Contact form error:", err.message);
+      })
+      .finally(function(){ submit.disabled = false; });
+  });
+})();
 
 document.getElementById("yr").textContent = new Date().getFullYear();
 </script>
