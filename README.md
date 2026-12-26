@@ -18,13 +18,26 @@ Fill each one in, then reload the page and check no yellow is left. The email ad
 
 The "Contact us" pop-up sends enquiries through [Web3Forms](https://web3forms.com), the same setup as Sandcastle Tutoring. The access key is already in the `access_key` field near the bottom of `index.html`. Enquiries go to the email address that key was registered with. To send them somewhere else, make a new key at web3forms.com and swap it in.
 
-## Add your drawings
+## Add or change drawings
 
-Spaces for hand-drawn illustrations are dashed boxes marked `class="drawing"` (search `index.html` for `drawing`). There are five left in the "Hand-drawn illustrations" box under Packages (each labelled with where that drawing would go on a customer's site). (Already filled in: the team illustration in "Meet the team", `images/team-illustration.png`, and the three icons beside "Who it's for", `images/doodle-tutoring.png`, `doodle-shop.png` and `doodle-services.png`, and the "service icons" camera, `images/doodle-camera.png`.) To fill one, scan or photograph the drawing, save it in `images/` (a PNG with a transparent or white background works best), and replace everything inside the `<figure>` with this (add a `<figcaption>` after it to keep the label):
+All the drawings are in `images/`:
+
+- "Meet the team": `team-illustration.png`
+- "Who it's for" icons: `doodle-tutoring.png`, `doodle-shop.png`, `doodle-services.png`
+- "Hand-drawn illustrations" examples: `doodle-camera.png`, `logo.png`, `doodle-portrait.png`, `doodle-map.png`, `doodle-dividers.png`
+
+To add another example, save a square PNG (about 400 x 400, transparent or white background) in `images/`, then add this inside `<div class="doodles">` in `index.html`:
 
 ```
-<img src="images/your-drawing.png" alt="Short description of the drawing">
+<figure class="drawing">
+  <img src="images/your-drawing.png" width="400" height="400" alt="Short description of the drawing" loading="lazy">
+  <figcaption>your label</figcaption>
+</figure>
 ```
+
+## Logo and favicon
+
+The header logo is `images/logo.png` (also shown in the "your logo" tile). The browser tab icon is `images/favicon.png`, and `images/apple-touch-icon.png` is used when someone saves the site to a phone home screen. To change the logo, replace all three.
 
 ## Change the name
 

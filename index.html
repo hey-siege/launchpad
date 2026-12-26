@@ -6,7 +6,8 @@
 <title>Launchpad Designs | Simple websites for school leavers starting a business</title>
 <meta name="description" content="Hand-coded one-page sites and WordPress sites for school leavers starting out in tutoring, online shops and local services. You own the site and the domain.">
 <meta name="theme-color" content="#f5f3ec">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232f6b4f'/%3E%3Cpath d='M20 46V18h20a8 8 0 0 1 0 16H28' fill='none' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="64x64" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 
 <style>
 /* Fonts are bundled in assets/fonts so the page loads nothing from other sites. */
@@ -62,14 +63,16 @@ p{margin:0 0 1rem}
 
 /* Header */
 header.site{position:sticky;top:0;z-index:10;background:var(--header);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:.8rem;padding-bottom:.8rem}
 .brand{font:600 1.35rem/1 var(--serif);color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:.55rem}
-.brand svg{width:28px;height:28px}
+.brand img{width:44px;height:44px;flex:none}
 nav ul{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:1.5rem}
 nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.97rem}
 nav a:hover{color:var(--biro)}
 nav a.btn{color:#fff;padding:.65rem 1.1rem;font-size:.95rem}
 @media (max-width:760px){nav li.hide-s{display:none}}
+@media (max-width:480px){.bar{gap:.6rem}.brand{font-size:1.2rem;gap:.45rem}.brand img{width:38px;height:38px}nav a.btn{white-space:nowrap;padding:.65rem .9rem}}
+@media (max-width:359px){.wrap{padding-left:1rem;padding-right:1rem}.brand{font-size:1.05rem}nav a.btn{font-size:.85rem;padding:.6rem .75rem}}
 
 /* Hero: the page starts as a squared exercise book */
 .hero{position:relative;padding:4.5rem 0 5rem;overflow:hidden;
@@ -200,8 +203,10 @@ section.tint{background:var(--tint);border-top:1px solid var(--line);border-bott
 .addon ul{list-style:none;margin:0 0 1.4rem;padding:0}
 .addon li{position:relative;padding:.45rem 0 .45rem 1.6rem;border-top:1px solid var(--line);font-size:.97rem}
 .addon li::before{content:"";position:absolute;left:.1rem;top:.9rem;width:.55rem;height:.3rem;border-left:2.5px solid var(--red);border-bottom:2.5px solid var(--red);transform:rotate(-45deg)}
-.doodles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
-@media (max-width:520px){.doodles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Five drawings: three on top, two centred below (on phones: two, two, one) */
+.doodles{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem}
+.doodles .drawing{flex:0 0 calc((100% - 2rem)/3);min-width:0}
+@media (max-width:520px){.doodles .drawing{flex-basis:calc((100% - 1rem)/2)}}
 
 /* Drawing placeholders. Swap the inner content for <img src="images/your-drawing.png" alt="..."> */
 .drawing{position:relative;margin:0;aspect-ratio:1/1;border:2px dashed var(--line);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;text-align:center;padding:1rem;color:var(--muted);background:
@@ -211,9 +216,12 @@ section.tint{background:var(--tint);border-top:1px solid var(--line);border-bott
 .drawing .todo{font-size:.78rem;line-height:1.35}
 .drawing:nth-child(3n+1){transform:rotate(-1.2deg)}
 .drawing:nth-child(3n+2){transform:rotate(.8deg)}
-.drawing img{width:100%;height:0;flex:1 1 0;min-height:0;object-fit:contain;transform:scale(.8)}
+.drawing img{width:100%;height:0;flex:1 1 0;min-height:0;object-fit:contain;transform:scale(.8) rotate(-3deg);transition:transform .2s}
 .drawing.wide{aspect-ratio:16/9}
-.drawing:has(img){border:0;background:none;padding:0}
+.drawing:has(img){border:0;background:none;padding:0;transition:transform .2s}
+/* Same hover as the "Who it's for" icons: straighten up and grow slightly */
+.drawing:has(img):hover{transform:rotate(0)}
+.drawing:has(img):hover img{transform:scale(.85) rotate(0)}
 .ruled li.with-drawing{display:grid;grid-template-columns:96px 1fr;gap:1.3rem;align-items:center}
 .ruled .doodle{width:96px;height:96px;transition:transform .2s}
 .ruled li:nth-child(odd) .doodle{transform:rotate(-4deg)}
@@ -320,7 +328,7 @@ footer nav a{color:var(--muted);font-weight:400;font-size:inherit}
 <header class="site">
   <div class="wrap bar">
     <a class="brand" href="#top" aria-label="Launchpad Designs home">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" style="fill:var(--biro)"/><path d="M20 46V18h20a8 8 0 0 1 0 16H28" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <img src="images/logo.png" width="400" height="400" alt="">
       Launchpad Designs
     </a>
     <nav aria-label="Main">
@@ -506,29 +514,20 @@ footer nav a{color:var(--muted);font-weight:400;font-size:inherit}
           <figcaption>service icons</figcaption>
         </figure>
         <figure class="drawing">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19l-4 1z"/><path d="M14 7l3 3"/></svg>
+          <img src="images/logo.png" width="400" height="400" alt="Hand-drawn LPD logo in green watercolour lettering" loading="lazy">
           <figcaption>your logo</figcaption>
-          <span class="todo">TODO: drawing</span>
         </figure>
         <figure class="drawing">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19l-4 1z"/><path d="M14 7l3 3"/></svg>
-          <figcaption>home page header</figcaption>
-          <span class="todo">TODO: drawing</span>
-        </figure>
-        <figure class="drawing">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19l-4 1z"/><path d="M14 7l3 3"/></svg>
+          <img src="images/doodle-portrait.png" width="400" height="400" alt="Hand-drawn portrait of a smiling person in a purple jumper, waving" loading="lazy">
           <figcaption>you, sketched</figcaption>
-          <span class="todo">TODO: drawing</span>
         </figure>
         <figure class="drawing">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19l-4 1z"/><path d="M14 7l3 3"/></svg>
+          <img src="images/doodle-map.png" width="400" height="400" alt="Hand-drawn map with two houses, a winding river, trees and mountains" loading="lazy">
           <figcaption>a local map</figcaption>
-          <span class="todo">TODO: drawing</span>
         </figure>
         <figure class="drawing">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19l-4 1z"/><path d="M14 7l3 3"/></svg>
+          <img src="images/doodle-dividers.png" width="400" height="400" alt="Hand-drawn doodles: a wavy line, star, spiral, dashed line and looping arrow" loading="lazy">
           <figcaption>dividers &amp; doodles</figcaption>
-          <span class="todo">TODO: drawing</span>
         </figure>
       </div>
     </div>
@@ -621,9 +620,9 @@ footer nav a{color:var(--muted);font-weight:400;font-size:inherit}
       <article class="project">
         <span class="scroll-hint" aria-hidden="true">scroll inside me &darr;</span>
         <div class="browser">
-          <div class="top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url"><a href="https://hey-siege.github.io/sandcastle-tutoring/" target="_blank" rel="noopener">hey-siege.github.io/sandcastle-tutoring</a></span></div>
+          <div class="top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url"><a href="https://tutoring.sandcastles.site/" target="_blank" rel="noopener">tutoring.sandcastles.site</a></span></div>
           <div class="live">
-            <iframe src="https://hey-siege.github.io/sandcastle-tutoring/" title="Live preview of the Sandcastle Tutoring website" loading="lazy" data-desktop-width="1280"></iframe>
+            <iframe src="https://tutoring.sandcastles.site/" title="Live preview of the Sandcastle Tutoring website" loading="lazy" data-desktop-width="1280"></iframe>
           </div>
         </div>
         <div class="project-info">
@@ -631,7 +630,7 @@ footer nav a{color:var(--muted);font-weight:400;font-size:inherit}
             <h3>Sandcastle Tutoring</h3>
             <p>One-on-one high school tutoring across Sydney's North Shore and Hills. Subjects, tutor profiles and a pop-up enquiry form that emails the tutors directly.</p>
           </div>
-          <a class="btn ghost" href="https://hey-siege.github.io/sandcastle-tutoring/" target="_blank" rel="noopener">Open the full site</a>
+          <a class="btn ghost" href="https://tutoring.sandcastles.site/" target="_blank" rel="noopener">Open the full site</a>
         </div>
       </article>
       <!-- <div class="slot"><span class="todo">TODO: project two</span></div>
