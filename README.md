@@ -1,6 +1,6 @@
 # Launchpad Designs
 
-Marketing site for Launchpad Designs, a small business that builds simple websites for school leavers starting out (tutoring, online shops, local services).
+Marketing site for Launchpad Designs, a small business that builds hand-coded one-page sites and WordPress sites for school leavers starting out (tutoring, online shops, local services).
 
 It is one static page with no build step. GitHub Pages serves it straight from the root of the `main` branch, and changes pushed to `main` go live within a minute or two.
 
@@ -20,7 +20,7 @@ The "Contact us" pop-up sends enquiries through [Web3Forms](https://web3forms.co
 
 ## Add your drawings
 
-Spaces for hand-drawn illustrations are dashed boxes marked `class="drawing"` (search `index.html` for `drawing`). There are six in the "Hand-drawn illustrations" box under Packages (each labelled with where that drawing would go on a customer's site), three small ones beside "Who it's for", and one in the About section. To fill one, scan or photograph the drawing, save it in `images/` (a PNG with a transparent or white background works best), and replace everything inside the `<figure>` with:
+Spaces for hand-drawn illustrations are dashed boxes marked `class="drawing"` (search `index.html` for `drawing`). There are five left in the "Hand-drawn illustrations" box under Packages (each labelled with where that drawing would go on a customer's site). (Already filled in: the team illustration in "Meet the team", `images/team-illustration.png`, and the three icons beside "Who it's for", `images/doodle-tutoring.png`, `doodle-shop.png` and `doodle-services.png`, and the "service icons" camera, `images/doodle-camera.png`.) To fill one, scan or photograph the drawing, save it in `images/` (a PNG with a transparent or white background works best), and replace everything inside the `<figure>` with this (add a `<figcaption>` after it to keep the label):
 
 ```
 <img src="images/your-drawing.png" alt="Short description of the drawing">

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Launchpad Designs | Simple websites for school leavers starting a business</title>
-<meta name="description" content="We build simple, fast websites for school leavers starting out in tutoring, online shops and local services. You own the site, the domain and the code.">
+<meta name="description" content="Hand-coded one-page sites and WordPress sites for school leavers starting out in tutoring, online shops and local services. You own the site and the domain.">
 <meta name="theme-color" content="#f5f3ec">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232f6b4f'/%3E%3Cpath d='M20 46V18h20a8 8 0 0 1 0 16H28' fill='none' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 
@@ -172,7 +172,7 @@ section.tint{background:var(--tint);border-top:1px solid var(--line);border-bott
 .ruled p{margin:0;color:var(--muted)}
 
 /* Packages */
-.pkgs{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.pkgs{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem}
 @media (max-width:900px){.pkgs{grid-template-columns:1fr}}
 .pkg{background:var(--white);border:1.5px solid var(--ink);border-radius:6px;padding:1.8rem 1.6rem;display:flex;flex-direction:column}
 .pkg h3{margin-bottom:.3rem}
@@ -181,9 +181,11 @@ section.tint{background:var(--tint);border-top:1px solid var(--line);border-bott
 .pkg li{position:relative;padding:.5rem 0 .5rem 1.6rem;border-top:1px solid var(--line);font-size:.97rem}
 .pkg li::before{content:"";position:absolute;left:.1rem;top:.95rem;width:.55rem;height:.3rem;border-left:2.5px solid var(--biro);border-bottom:2.5px solid var(--biro);transform:rotate(-45deg)}
 .pkg .btn{text-align:center}
-/* Starter is the featured package */
+/* The one-pager is the featured package */
 .pkg.featured{position:relative;border:2.5px solid var(--biro);box-shadow:7px 7px 0 var(--biro);padding-top:2.3rem}
 .pkg.featured h3{font-size:1.65rem}
+.pkg .cost{display:flex;align-items:baseline;gap:.4rem;margin:.1rem 0 .7rem;color:var(--muted);font-size:.95rem}
+.pkg .cost strong{font:600 2.1rem/1 var(--serif);color:var(--biro)}
 .pkg .badge{position:absolute;top:-.85rem;left:1.4rem;background:var(--biro);color:#fff;font:600 .78rem/1 var(--sans);letter-spacing:.05em;text-transform:uppercase;padding:.45rem .8rem;border-radius:999px}
 .pkg .nudge{font:600 1.35rem/1.1 var(--hand);color:var(--red);transform:rotate(-2deg);transform-origin:left;margin:-.5rem 0 1rem}
 @media (min-width:901px){.pkg.featured{margin-top:-1rem}}
@@ -198,8 +200,8 @@ section.tint{background:var(--tint);border-top:1px solid var(--line);border-bott
 .addon ul{list-style:none;margin:0 0 1.4rem;padding:0}
 .addon li{position:relative;padding:.45rem 0 .45rem 1.6rem;border-top:1px solid var(--line);font-size:.97rem}
 .addon li::before{content:"";position:absolute;left:.1rem;top:.9rem;width:.55rem;height:.3rem;border-left:2.5px solid var(--red);border-bottom:2.5px solid var(--red);transform:rotate(-45deg)}
-.doodles{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
-@media (max-width:520px){.doodles{grid-template-columns:1fr 1fr}}
+.doodles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+@media (max-width:520px){.doodles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* Drawing placeholders. Swap the inner content for <img src="images/your-drawing.png" alt="..."> */
 .drawing{position:relative;margin:0;aspect-ratio:1/1;border:2px dashed var(--line);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;text-align:center;padding:1rem;color:var(--muted);background:
@@ -209,12 +211,14 @@ section.tint{background:var(--tint);border-top:1px solid var(--line);border-bott
 .drawing .todo{font-size:.78rem;line-height:1.35}
 .drawing:nth-child(3n+1){transform:rotate(-1.2deg)}
 .drawing:nth-child(3n+2){transform:rotate(.8deg)}
-.drawing img{width:100%;height:100%;object-fit:contain}
+.drawing img{width:100%;height:0;flex:1 1 0;min-height:0;object-fit:contain;transform:scale(.8)}
 .drawing.wide{aspect-ratio:16/9}
-.drawing.small{width:84px;height:84px;padding:.4rem;aspect-ratio:auto;transform:none}
-.drawing.small svg{display:none}
 .drawing:has(img){border:0;background:none;padding:0}
-.ruled li.with-drawing{display:grid;grid-template-columns:84px 1fr;gap:1.2rem;align-items:center}
+.ruled li.with-drawing{display:grid;grid-template-columns:96px 1fr;gap:1.3rem;align-items:center}
+.ruled .doodle{width:96px;height:96px;transition:transform .2s}
+.ruled li:nth-child(odd) .doodle{transform:rotate(-4deg)}
+.ruled li:nth-child(even) .doodle{transform:rotate(3deg)}
+.ruled li:hover .doodle{transform:rotate(0) scale(1.06)}
 
 /* How it works: a real sequence, so numbered */
 .steps{list-style:none;margin:0;padding:0;counter-reset:s;border-top:1.5px solid var(--ink)}
@@ -230,9 +234,34 @@ section.tint{background:var(--tint);border-top:1px solid var(--line);border-bott
 .own dt{font-weight:600;padding-top:1rem}
 .own dd{margin:0;padding:.2rem 0 1rem;border-bottom:1px solid var(--line);color:var(--muted)}
 
+/* Meet the team: text on the left, big illustration on the right */
+.team{display:grid;grid-template-columns:1fr 1.15fr;gap:3rem;align-items:center}
+@media (max-width:860px){.team{grid-template-columns:1fr;gap:1.5rem}}
+.team-text h2{margin-bottom:1rem}
+.team-text .lede{margin-bottom:1.4rem}
+.team-text p:not(.lede){color:var(--muted)}
+.team-list{list-style:none;margin:0 0 1.5rem;padding:0;display:grid;grid-template-columns:repeat(3,1fr);border-top:1.5px solid var(--ink);border-bottom:1px solid var(--line)}
+.team-list li{padding:.9rem .5rem .8rem 0;display:grid;gap:.15rem}
+.team-list li+li{padding-left:1rem;border-left:1px solid var(--line)}
+.team-list strong{font:600 1.35rem/1.1 var(--serif)}
+.team-list span{font:600 1.3rem/1 var(--hand);color:var(--red)}
+.team-art{margin:0}
+.team-art img{width:100%;height:auto;transform:rotate(1.5deg)}
+@media (max-width:860px){.team-art{max-width:480px;margin:0 auto}}
+
 /* Work placeholders */
 .work{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem}
 @media (max-width:700px){.work{grid-template-columns:1fr}}
+/* Live, scrollable preview of a real project */
+.project{grid-column:1/-1}
+.project .browser .url a{color:inherit;text-decoration:none}
+.live{position:relative;height:500px;overflow:hidden;background:#fff}
+.live iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0}
+@media (max-width:700px){.live{height:460px}}
+.project-info{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:.6rem 1.5rem;margin-top:1.2rem}
+.project-info h3{margin-bottom:.25rem}
+.project-info p{margin:0;color:var(--muted);max-width:60ch}
+.scroll-hint{font:600 1.35rem/1 var(--hand);color:var(--red);transform:rotate(-2deg);display:inline-block;margin-bottom:.7rem}
 .slot{border:2px dashed var(--line);border-radius:6px;min-height:220px;display:flex;align-items:center;justify-content:center;text-align:center;padding:1.5rem;color:var(--muted)}
 
 /* FAQ */
@@ -278,8 +307,11 @@ details p{margin:.8rem 0 0;color:var(--muted);max-width:62ch}
 .hand{font:600 1.7rem/1.1 var(--hand);color:var(--red);transform:rotate(-1.5deg);display:inline-block;margin-bottom:1rem}
 .contact-note{font-size:.93rem;color:var(--muted);margin:0}
 
-footer{border-top:1px solid var(--line);padding:2rem 0 3rem;font-size:.93rem;color:var(--muted)}
+/* Extra space at the bottom keeps the floating contact button off the links */
+footer{padding:2rem 0 5rem;font-size:.93rem;color:var(--muted)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem 2rem}
+footer nav ul{flex-wrap:wrap;gap:.4rem 1.3rem}
+footer nav a{color:var(--muted);font-weight:400;font-size:inherit}
 </style>
 </head>
 <body>
@@ -296,6 +328,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem
         <li class="hide-s"><a href="#who">Who it's for</a></li>
         <li class="hide-s"><a href="#packages">Packages</a></li>
         <li class="hide-s"><a href="#how">How it works</a></li>
+        <li class="hide-s"><a href="#about">About us</a></li>
         <li class="hide-s"><a href="#faq">Questions</a></li>
         <li><a class="btn" href="#enquire" data-open-contact aria-haspopup="dialog">Ask for a quote</a></li>
       </ul>
@@ -311,7 +344,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem
   <div class="wrap">
     <div>
       <h1>A proper website for your first business.</h1>
-      <p class="lede">You've just finished school and you have an idea: tutoring, a small shop, a local service. We build the simple, fast website that makes it look real, then hand it over so it belongs to you.</p>
+      <p class="lede">Finished school with an idea for a tutoring service, a shop or a local business? We build you a simple one-page site, or a WordPress site with room to grow, then hand it over so it belongs to you.</p>
       <div class="actions">
         <a class="btn" href="#enquire" data-open-contact aria-haspopup="dialog">Ask for a quote</a>
         <a class="btn ghost" href="#packages">See the packages</a>
@@ -386,21 +419,21 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem
     </div>
     <ul class="ruled">
       <li class="with-drawing">
-        <figure class="drawing small"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19l-4 1z"/><path d="M14 7l3 3"/></svg><span class="todo">TODO: tutoring doodle</span></figure>
+        <img class="doodle" src="images/doodle-tutoring.png" width="300" height="300" alt="" loading="lazy">
         <div>
           <h3>Tutoring and coaching</h3>
           <p>Say what you teach, show your results, and let families send an enquiry without a chain of messages.</p>
         </div>
       </li>
       <li class="with-drawing">
-        <figure class="drawing small"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19l-4 1z"/><path d="M14 7l3 3"/></svg><span class="todo">TODO: shop doodle</span></figure>
+        <img class="doodle" src="images/doodle-shop.png" width="300" height="300" alt="" loading="lazy">
         <div>
           <h3>Online shops</h3>
           <p>Handmade goods, prints, baking, second-hand finds. Photos, prices and a way to pay, without the cost of a full online store.</p>
         </div>
       </li>
       <li class="with-drawing">
-        <figure class="drawing small"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19l-4 1z"/><path d="M14 7l3 3"/></svg><span class="todo">TODO: services doodle</span></figure>
+        <img class="doodle" src="images/doodle-services.png" width="300" height="300" alt="" loading="lazy">
         <div>
           <h3>Local services</h3>
           <p>Lawns, car washing, dog walking, photography. A page that tells people what you do, where you work and how to book.</p>
@@ -414,66 +447,64 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem
 <section id="packages" class="tint">
   <div class="wrap">
     <div class="head">
-      <h2>Three starting points.</h2>
-      <p class="lede">Every business is different, so every site is quoted. Pick the closest one and we'll adjust it to fit.</p>
+      <h2>Two ways to build it.</h2>
+      <p class="lede">A one-page site we code from scratch, or a WordPress site that does more and is easier to change yourself. Every business is different, so we'll quote on what you need.</p>
     </div>
     <div class="pkgs">
       <article class="pkg featured">
         <span class="badge">Best place to start</span>
-        <h3>Starter</h3>
-        <p class="for">One page that says who you are and how to get in touch.</p>
+        <h3>One-page site</h3>
+        <p class="cost">from <strong>$175</strong> per site</p>
+        <p class="for">Coded from scratch, this site is a single page that says who you are and how to get in touch.</p>
         <p class="nudge">everything a first business needs</p>
         <ul>
           <li>One scrolling page with sections for: about, services and an enquiry form</li>
+          <li>Designed and coded for you, with no template</li>
+          <li>Formatted for phones, tablets and laptops</li>
+          <li>Your own domain name connected and hosting set up for you*</li>
+          <li>Hand-drawn illustrations</li>
+          <li>Best if your details won't change often</li>
+        </ul>
+        <a class="btn" href="#enquire" data-pkg="One-page site" data-open-contact aria-haspopup="dialog">Start with a one-pager</a>
+      </article>
+      <article class="pkg">
+        <h3>WordPress site</h3>
+        <p class="cost">priced by quote</p>
+        <p class="for">For when you need more than one page, or want to make changes yourself, we suggest a WordPress site.</p>
+        <ul>
+          <li>Log in and edit your own text, photos and pages, with no code</li>
+          <li>Extra pages for services, pricing, questions and testimonials</li>
+          <li>Room for more features, such as bookings, a blog or a product gallery with online payments</li>
+          <li>Detailed SEO research and setup</li>
           <li>Formatted for phones, tablets and laptops</li>
           <li>Your own domain name connected and hosting set up for you*</li>
           <li>Hand-drawn illustrations</li>
         </ul>
-        <a class="btn" href="#enquire" data-pkg="Starter" data-open-contact aria-haspopup="dialog">Start with Starter</a>
-      </article>
-      <article class="pkg">
-        <h3>Business</h3>
-        <p class="for">For when you need to explain more or take bookings.</p>
-        <ul>
-          <li>Everything in Starter</li>
-          <li>Extra pages for services, pricing, questions and testimonials</li>
-          <li>Booking link or enquiry form that emails you</li>
-          <li>Detailed SEO research and setup</li>
-          <li>Page titles and descriptions set up so Google can read the site</li>
-        </ul>
-        <a class="btn ghost" href="#enquire" data-pkg="Business" data-open-contact aria-haspopup="dialog">Ask for a quote</a>
-      </article>
-      <article class="pkg">
-        <h3>Shop</h3>
-        <p class="for">For selling a small range of products.</p>
-        <ul>
-          <li>Everything in Starter</li>
-          <li>Product gallery with photos, descriptions and prices</li>
-          <li>Payment links from Stripe, Square or PayPal, so customers can pay without a full store</li>
-          <li>Order or pre-order enquiry form</li>
-        </ul>
-        <a class="btn ghost" href="#enquire" data-pkg="Shop" data-open-contact aria-haspopup="dialog">Ask for a quote</a>
+        <a class="btn ghost" href="#enquire" data-pkg="WordPress site" data-open-contact aria-haspopup="dialog">Ask for a quote</a>
       </article>
     </div>
     <p class="fine">* Domain name and hosting are included according to ongoing subscriptions. Questions? <a href="#faq" data-open-faq>See our FAQ</a>.</p>
 
     <div class="addon" id="drawings">
       <div>
-        <span class="tag">Included with every package</span>
+        <!-- <span class="tag">Included with every site</span> -->
         <h3>Hand-drawn illustrations</h3>
         <span class="price">(at no extra cost)</span>
         <p>Every site we build comes with custom illustrations, drawn by hand, helping to make your site look unique and personal. Places they can go:</p>
         <ul>
+          <li>Icons for each of your services or products</li>
           <li>Your logo, or a mascot or character for the business</li>
           <li>A header drawing at the top of your home page</li>
-          <li>Icons for each of your services or products</li>
           <li>A sketch of you in the About section</li>
           <li>A little map of the area you work in</li>
           <li>Doodles, dividers and borders between sections</li>
         </ul>
-        <p class="contact-note">You pick the style, see sketches first, and can use the drawings on flyers and socials too.</p>
       </div>
       <div class="doodles" aria-label="Examples of where illustrations go">
+        <figure class="drawing">
+          <img src="images/doodle-camera.png" width="480" height="480" alt="Hand-drawn camera, an example icon for a photography business" loading="lazy">
+          <figcaption>service icons</figcaption>
+        </figure>
         <figure class="drawing">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19l-4 1z"/><path d="M14 7l3 3"/></svg>
           <figcaption>your logo</figcaption>
@@ -482,11 +513,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem
         <figure class="drawing">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19l-4 1z"/><path d="M14 7l3 3"/></svg>
           <figcaption>home page header</figcaption>
-          <span class="todo">TODO: drawing</span>
-        </figure>
-        <figure class="drawing">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19l-4 1z"/><path d="M14 7l3 3"/></svg>
-          <figcaption>service icons</figcaption>
           <span class="todo">TODO: drawing</span>
         </figure>
         <figure class="drawing">
@@ -519,26 +545,26 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem
     <ol class="steps">
       <li>
         <div>
-          <h3>Tell us the idea</h3>
-          <p>Fill in the short form below or send an email. Tell us what you do, who it's for and a few sites you like.</p>
+          <h3>Tell us your idea</h3>
+          <p>Fill in the short form below or send an email through, to share what you do, who it's for and a few sites you like.</p>
         </div>
       </li>
       <li>
         <div>
           <h3>See a first draft</h3>
-          <p>We send you a working version to click through on your own phone or laptop. Usual turnaround: about a week.</p>
+          <p>We'll get in touch, and send you a working version to click through on your own phone or laptop.</p>
         </div>
       </li>
       <li>
         <div>
-          <h3>Ask for changes</h3>
-          <p>Change the words, swap the photos, move things around, and we'll make the adjustments for you.</p>
+          <h3>Adjust the design</h3>
+          <p>Feel free to change the words, swap the photos, move things around, and we'll help make the adjustments for you.</p>
         </div>
       </li>
       <li>
         <div>
-          <h3>Launch and hand over</h3>
-          <p>The site goes live on your domain. We show you how to update text and photos yourself, or you can ask us to do it.</p>
+          <h3>Site launch and hand over</h3>
+          <p>The site goes live on your domain, and we'll show you how to update it. On WordPress you log in and edit it yourself. For a one-pager, follow our guide or ask us to do it.</p>
         </div>
       </li>
     </ol>
@@ -553,43 +579,63 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem
       <p class="lede">You'll have full control over your site, including the domain name, the site files, and the hosting.</p>
     </div>
     <dl>
-      <dt>The domain name</dt>
-      <dd>Registered in your name, with you as the owner. You pay the registrar directly, and we'll show you current prices when we quote.</dd>
+      <dt>Domain name</dt>
+      <dd>The site's domain name is registered in your name, with you as the owner. You pay the registrar directly, and we'll show you current prices when we quote.</dd>
       <dt>The site files</dt>
-      <dd>Kept in your own GitHub account, so any developer can pick them up later.</dd>
+      <dd>One-page sites are kept in your own GitHub account. WordPress sites live in your own hosting account, with you as the administrator. Either way, any developer can pick them up later.</dd>
       <dt>The hosting</dt>
-      <dd>Free, through GitHub Pages, so the main ongoing cost is the domain name.</dd>
+      <dd>For one-page sites, hosting is free through Cloudflare. WordPress needs paid hosting, which you pay the provider for directly. We'll show you current prices when we quote, and help you set it all up.</dd>
     </dl>
   </div>
 </section>
 
-<!-- Work -->
-<section id="work">
-  <div class="wrap">
-    <div class="head">
-      <h2>Sites we've built.</h2>
-      <p class="lede"><span class="todo">TODO: add two or three real projects with a screenshot, the business name and one line on what the site does. Delete this section until you have at least one.</span></p>
+<!-- About -->
+<section id="about">
+  <div class="wrap team">
+    <div class="team-text">
+      <h2>Meet the team.</h2>
+      <p class="lede">Hi! We've built this service to help school leavers and young entrepreneurs get their first business online.</p>
+      <ul class="team-list">
+        <li><strong>Evelyn</strong><span>artist</span></li>
+        <li><strong>Seth</strong><span>writer</span></li>
+        <li><strong>Caitlin</strong><span>developer</span></li>
+
+      </ul>
+      <p>Throughout high school we made websites for friends and family, and we wanted to make it easier for other young people to get started too.</p>
+      <p>We love creating simple, effective and unique websites that help people look professional from the start, stand out from the competition and connect with customers.</p>
     </div>
-    <div class="work">
-      <div class="slot"><span class="todo">TODO: project one</span></div>
-      <div class="slot"><span class="todo">TODO: project two</span></div>
-    </div>
+    <figure class="team-art">
+      <img src="images/team-illustration.png" width="800" height="773" loading="lazy" alt="Hand-drawn watercolour illustration of the three of us smiling together, one holding up a notebook.">
+    </figure>
   </div>
 </section>
 
-<!-- About -->
-<section class="tint" id="about">
-  <div class="wrap split">
-    <div>
-      <h2>Who's behind Launchpad Designs</h2>
+<!-- Work -->
+<section class="tint" id="work">
+  <div class="wrap">
+    <div class="head">
+      <h2>Sites we've built.</h2>
+      <p class="lede">Want to see what you could get?</p>
     </div>
-    <div>
-      <p><span class="todo">TODO: two or three sentences about you. Who you are, what you studied or built at school, why you started this, and the area you work in. A photo goes in images/.</span></p>
-      <figure class="drawing wide" style="margin-top:1.5rem;max-width:420px">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19l-4 1z"/><path d="M14 7l3 3"/></svg>
-        <figcaption>a drawing of us</figcaption>
-        <span class="todo">TODO: hand-drawn self-portrait or a sketch of your workspace</span>
-      </figure>
+    <div class="work">
+      <article class="project">
+        <span class="scroll-hint" aria-hidden="true">scroll inside me &darr;</span>
+        <div class="browser">
+          <div class="top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url"><a href="https://hey-siege.github.io/sandcastle-tutoring/" target="_blank" rel="noopener">hey-siege.github.io/sandcastle-tutoring</a></span></div>
+          <div class="live">
+            <iframe src="https://hey-siege.github.io/sandcastle-tutoring/" title="Live preview of the Sandcastle Tutoring website" loading="lazy" data-desktop-width="1280"></iframe>
+          </div>
+        </div>
+        <div class="project-info">
+          <div>
+            <h3>Sandcastle Tutoring</h3>
+            <p>One-on-one high school tutoring across Sydney's North Shore and Hills. Subjects, tutor profiles and a pop-up enquiry form that emails the tutors directly.</p>
+          </div>
+          <a class="btn ghost" href="https://hey-siege.github.io/sandcastle-tutoring/" target="_blank" rel="noopener">Open the full site</a>
+        </div>
+      </article>
+      <!-- <div class="slot"><span class="todo">TODO: project two</span></div>
+      <div class="slot"><span class="todo">TODO: project three</span></div> -->
     </div>
   </div>
 </section>
@@ -598,32 +644,33 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem
 <section id="faq">
   <div class="wrap split">
     <div>
-      <h2>Questions people ask.</h2>
+      <h2>Questions?</h2>
+      <p>If we didn't answer your question, please get in touch!</p>
     </div>
     <div>
       <details>
+        <summary>Should I get a one-page site or WordPress?</summary>
+        <p>Choose a one-page site if you mainly need people to see what you do and get in touch. It costs less to run and there's very little to look after. Choose WordPress if you want several pages, extra features like bookings or a blog, or you expect to update the site often. If you're not sure, tell us your idea and we'll suggest one.</p>
+      </details>
+      <details>
         <summary>Do I need to know any code?</summary>
-        <p>No. We build and launch the site, then show you how to change text and photos. If you'd rather not touch it, ask us to make the changes.</p>
+        <p>No. With WordPress, you log in and edit text, photos and pages on screen. One-page sites are written in code, so we give you a document that explains how to change text and photos, or you can ask us to do it.</p>
       </details>
       <details>
         <summary>What does it cost to keep running?</summary>
-        <p>The main ongoing cost is your domain name, which you pay to the registrar each year. Hosting is free. The quote covers our work to build the site. <span class="todo">TODO: add what updates after launch cost, if you charge for them.</span></p>
+        <p>Both types need a domain name, which you pay to the registrar each year. Hosting is free for a one-page site. A WordPress site also needs paid hosting, and some optional plugins charge a fee. WordPress and its plugins need regular updates too. Our price covers our work to build the site, with optional additional costs for updates to the site after launch.</p>
       </details>
       <details>
         <summary>Can customers pay on the site?</summary>
-        <p>Yes, through payment links from Stripe, Square or PayPal. The customer pays on the provider's secure page, and the money goes to your account. We never handle card details.</p>
+        <p>Yes. We can add payment links from Stripe, Square or PayPal to either type of site, and WordPress suits a larger product range. The customer pays on the provider's secure page, and the money goes to your account. We never handle card details.</p>
       </details>
       <details>
         <summary>Do all sites come with hand-drawn illustrations?</summary>
-        <p>Yes, every package includes them at no extra cost. We draw custom illustrations by hand for your site: your logo, a header drawing, icons for your services or products, a little map, or doodles between sections. You see sketches before anything goes on the site, and you can use the finished drawings anywhere you like. <span class="todo">TODO: confirm how many drawings and rounds of changes are included.</span></p>
+        <p>Yes, both types include them at no extra cost. We draw custom illustrations by hand for your site, and you can choose from: your logo, a header drawing, icons for your services or products, a little map, or doodles between sections. You see sketches before anything goes on the site, and you can use the finished drawings anywhere you like. </p>
       </details>
       <details>
         <summary>Will people be able to find the site on Google?</summary>
         <p>We set up the page titles and descriptions properly, and we'll explain how to set up a free Google Business Profile. A new site still takes time to appear in search results, and nobody can promise a ranking.</p>
-      </details>
-      <details>
-        <summary>Are you students too?</summary>
-        <p><span class="todo">TODO: answer honestly, e.g. "Yes, we finished school recently and understand what starting out feels like."</span></p>
       </details>
     </div>
   </div>
@@ -634,18 +681,17 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem
   <div class="wrap split">
     <div>
       <h2>Tell us about your idea.</h2>
-      <p class="lede">A rough idea is fine. We'll reply with questions or a quote.</p>
-      <span class="hand">no pressure, just say hi</span>
-      <p class="contact-note">Prefer email? Write to <a id="mail-direct" href="mailto:hello@example.com">hello@example.com</a> <span class="todo">TODO: your real email address</span></p>
+      <p class="lede">Don't feel pressured to have a complete plan, just a rough idea is fine. We'll reply with questions or a quote.</p>
+      <!-- <p class="contact-note">Prefer email? Write to <a id="mail-direct" href="mailto:hello@example.com">hello@example.com</a> <span class="todo">TODO: your real email address</span></p> -->
     </div>
     <div class="enquire-card">
       <h3>Send us a message</h3>
-      <p class="contact-note">Takes a minute. Tell us your name, the idea and which package looks closest, and we'll reply by email.</p>
+      <p class="contact-note">Tell us your name, the idea and which type of site looks closest, and we'll reply by email.</p>
       <div class="actions">
         <a class="btn" href="#enquire" data-open-contact aria-haspopup="dialog">Contact us</a>
-        <a class="btn ghost" id="mail-btn" href="mailto:hello@example.com?subject=Website%20enquiry">Email us</a>
+        <!-- <a class="btn ghost" id="mail-btn" href="mailto:hello@example.com?subject=Website%20enquiry">Email us</a> -->
       </div>
-      <p class="contact-note">We usually reply within <span class="todo">TODO: e.g. a day</span>.</p>
+      <!-- <p class="contact-note">We usually reply within <span class="todo">TODO: e.g. a day</span>.</p> -->
     </div>
   </div>
 </section>
@@ -653,8 +699,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem
 
 <footer>
   <div class="wrap">
-    <span>&copy; <span id="yr">2026</span> Launchpad Designs. <span class="todo">TODO: ABN and trading details</span></span>
-    <span>Websites for school leavers starting out.</span>
+    <span>Launchpad Designs &nbsp;|&nbsp; ABN 32284594220</span>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="#packages">Packages</a></li>
+        <li><a href="#work">Our work</a></li>
+        <li><a href="#about">About us</a></li>
+        <li><a href="#faq">Questions</a></li>
+      </ul>
+    </nav>
   </div>
 </footer>
 
@@ -687,12 +740,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem
         <label><span>Phone <span class="optional">(optional)</span></span>
           <input type="tel" name="phone" autocomplete="tel">
         </label>
-        <label>Closest package
+        <label>Type of site
           <select name="package">
             <option>Not sure yet</option>
-            <option>Starter</option>
-            <option>Business</option>
-            <option>Shop</option>
+            <option>One-page site</option>
+            <option>WordPress site</option>
           </select>
         </label>
       </div>
@@ -726,6 +778,21 @@ document.querySelectorAll(".chip").forEach(function(c){
   c.addEventListener("click", function(){ showSite(c.dataset.site); });
 });
 showSite("tutoring");
+
+/* Project previews: show the real site at desktop width, shrunk to fit.
+   On small screens there's no room to shrink, so it shows the site's phone layout instead. */
+function fitPreviews(){
+  document.querySelectorAll(".live iframe").forEach(function(f){
+    var box = f.parentNode, w = box.clientWidth, h = box.clientHeight;
+    var full = Number(f.dataset.desktopWidth) || 1280;
+    var scale = w < 700 ? 1 : w / full;
+    f.style.width = (w / scale) + "px";
+    f.style.height = (h / scale) + "px";
+    f.style.transform = "scale(" + scale + ")";
+  });
+}
+fitPreviews();
+window.addEventListener("resize", fitPreviews);
 
 /* Pop-up contact form, sent through Web3Forms (same setup as Sandcastle Tutoring) */
 (function(){
@@ -776,8 +843,6 @@ showSite("tutoring");
       .finally(function(){ submit.disabled = false; });
   });
 })();
-
-document.getElementById("yr").textContent = new Date().getFullYear();
 </script>
 </body>
 </html>
